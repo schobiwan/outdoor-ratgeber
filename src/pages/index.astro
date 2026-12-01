@@ -283,7 +283,6 @@ const themen = [
 		overflow: hidden;
 		background: var(--surface);
 		border: 1px solid var(--line);
-		border-left: 6px solid var(--accent);
 		border-radius: 3px;
 	}
 	.thema-foto {
@@ -303,7 +302,17 @@ const themen = [
 	}
 	.thema ul {
 		margin: 0;
-		padding-left: 1.1rem;
+		padding: 0;
+		list-style: none;
+	}
+	.thema li {
+		margin: 0;
+		padding: 0.7rem 0;
+		border-top: 1px solid var(--line);
+		line-height: 1.4;
+	}
+	.thema li a {
+		text-decoration-thickness: 1px;
 	}
 
 	.methode {
