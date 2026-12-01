@@ -25,7 +25,7 @@ const istStart = Astro.url.pathname === '/';
 <style>
 	header {
 		background: var(--head-bg);
-		border-bottom: 2px solid var(--highlight);
+		border-bottom: 1px solid var(--highlight);
 		color: var(--head-text);
 	}
 	.masthead,
@@ -45,7 +45,7 @@ const istStart = Astro.url.pathname === '/';
 	}
 	nav {
 		border-top: 1px solid color-mix(in srgb, var(--head-text) 16%, transparent);
-		min-height: 3.5rem;
+		min-height: 3.75rem;
 	}
 	header a {
 		color: var(--head-text);
@@ -79,17 +79,29 @@ const istStart = Astro.url.pathname === '/';
 		gap: 0 2.25rem;
 	}
 	.internal-links :global(a) {
-		padding: 0.95rem 0 0.8rem;
-		border-bottom: 2px solid transparent;
+		position: relative;
+		padding: 1rem 0;
 		font-size: 1.05rem;
 		letter-spacing: 0.02em;
 	}
-	.internal-links :global(a:hover) {
-		border-bottom-color: color-mix(in srgb, var(--head-text) 60%, transparent);
+	/* Markierung mit Abstand zur Kopfzeilen-Linie */
+	.internal-links :global(a::after) {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0.6rem;
+		height: 2px;
+		background: transparent;
+	}
+	.internal-links :global(a:hover::after) {
+		background: color-mix(in srgb, var(--head-text) 55%, transparent);
 	}
 	.internal-links :global(a.active) {
-		border-bottom-color: var(--highlight);
 		font-weight: 600;
+	}
+	.internal-links :global(a.active::after) {
+		background: var(--highlight);
 	}
 	.cta {
 		padding: 0.55rem 1.1rem;
