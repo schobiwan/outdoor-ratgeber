@@ -1,8 +1,41 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = await getCollection('blog');
+const nachId = (id: string) => posts.find((p) => p.id === id);
+
+const themen = [
+	{
+		name: 'Camping',
+		text: 'Zelt, Schlafsack und Rucksack: was du für die erste Nacht draußen brauchst.',
+		ids: ['campingzelte-fuer-einsteiger', 'schlafsaecke-fuer-einsteiger', 'wanderrucksaecke-fuer-einsteiger'],
+	},
+	{
+		name: 'Angeln',
+		text: 'Von der ersten Spinnrute bis zur passenden Ausrüstung am Wasser.',
+		ids: ['angelruten-fuer-einsteiger'],
+	},
+	{
+		name: 'Jagdausrüstung',
+		text: 'Ferngläser und Bekleidung für den Ansitz, ohne Waffen und Munition.',
+		ids: ['jagd-fernglaeser-und-bekleidung'],
+	},
+].map((t) => ({ ...t, artikel: t.ids.map(nachId).filter((p) => p !== undefined) }));
+
+// Höhenlinien: verschachtelte, leicht wellige Ringe als Landkarten-Muster
+const ringe = Array.from({ length: 11 }, (_, i) => {
+	const r = 40 + i * 34;
+	const punkte = Array.from({ length: 120 }, (_, k) => {
+		const w = (k / 120) * Math.PI * 2;
+		const f = 1 + 0.11 * Math.sin(3 * w + i * 0.35) + 0.07 * Math.sin(5 * w - i * 0.2) + 0.04 * Math.sin(8 * w + i);
+		return `${(500 + Math.cos(w) * r * f * 1.35).toFixed(1)},${(260 + Math.sin(w) * r * f * 0.85).toFixed(1)}`;
+	});
+	return 'M' + punkte.join(' L') + ' Z';
+});
 ---
 
 <!doctype html>
@@ -12,19 +45,198 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	</head>
 	<body>
 		<Header />
-		<main>
-			<h1>Outdoor-Ratgeber</h1>
-			<p>Unabhängige Kaufberatung für Camping, Angeln und Jagdausrüstung – verständlich erklärt, mit Vergleichstabellen.</p>
-			<h2>Neu im Ratgeber</h2>
-			<ul>
-				<li><a href="/blog/campingzelte-fuer-einsteiger/">Campingzelte für Einsteiger: Worauf es ankommt</a></li>
-				<li><a href="/blog/schlafsaecke-fuer-einsteiger/">Schlafsäcke für Einsteiger: Temperatur, Gewicht und Form</a></li>
-				<li><a href="/blog/wanderrucksaecke-fuer-einsteiger/">Rucksäcke zum Wandern und Zelten: Volumen, Tragesystem und Gewicht</a></li>
-				<li><a href="/blog/angelruten-fuer-einsteiger/">Angelruten für Einsteiger: Spinnruten richtig auswählen</a></li>
-				<li><a href="/blog/jagd-fernglaeser-und-bekleidung/">Jagdausrüstung für Einsteiger: Ferngläser und Bekleidung</a></li>
-			</ul>
-			<p><small>Links mit * sind Werbelinks.</small></p>
+		<main class="home">
+			<section class="hero">
+				<svg class="hoehenlinien" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+					{ringe.map((d) => <path d={d} />)}
+				</svg>
+				<div class="wrap hero-inhalt">
+					<h1>Outdoor-Ausrüstung vergleichen, bevor du kaufst</h1>
+					<p class="lead">Unabhängige Kaufberatung für Camping, Angeln und Jagd. Die Vergleichstabellen nutzen Daten von Hersteller- und Händlerseiten, ohne Preise, die morgen schon veraltet sind.</p>
+					<p><a class="knopf" href="/blog/">Alle Ratgeber ansehen</a></p>
+				</div>
+			</section>
+
+			<section class="bereich" aria-labelledby="themen-titel">
+				<div class="wrap">
+					<h2 id="themen-titel">Such dir dein Thema aus</h2>
+					<div class="themen">
+						{themen.map((t) => (
+							<div class="thema">
+								<h3>{t.name}</h3>
+								<p>{t.text}</p>
+								<ul>
+									{t.artikel.map((p) => (
+										<li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>
+									))}
+								</ul>
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="bereich methode" aria-labelledby="methode-titel">
+				<div class="wrap">
+					<h2 id="methode-titel">So entstehen die Vergleiche</h2>
+					<dl>
+						<div>
+							<dt>Daten aus Herstellerquellen</dt>
+							<dd>Gewicht, Maße und Temperaturangaben stammen von Hersteller- und Händlerseiten. Fehlt eine Angabe, steht „nicht angegeben“ in der Tabelle.</dd>
+						</div>
+						<div>
+							<dt>Keine Preise in Tabellen</dt>
+							<dd>Preise ändern sich täglich. Deshalb vergleichen wir Eigenschaften und überlassen dir den Blick auf den aktuellen Preis.</dd>
+						</div>
+						<div>
+							<dt>Werbelinks sind markiert</dt>
+							<dd>Links mit * sind Werbelinks. Kaufst du darüber, erhalten wir eine Provision. Für dich ändert sich der Preis nicht.</dd>
+						</div>
+					</dl>
+					<p><a href="/about/">Mehr über den Outdoor-Ratgeber</a></p>
+				</div>
+			</section>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	main.home {
+		width: 100%;
+		max-width: none;
+		padding: 0;
+	}
+	.wrap {
+		width: 1040px;
+		max-width: 100%;
+		margin: 0 auto;
+		padding: 0 1.25rem;
+	}
+
+	/* Hero: setzt die dunkelgrüne Kopfzeile fort */
+	.hero {
+		position: relative;
+		overflow: hidden;
+		padding: 4.5rem 0 5rem;
+		background: var(--head-bg);
+		color: var(--head-text);
+	}
+	.hoehenlinien {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		fill: none;
+		stroke: var(--head-text);
+		stroke-width: 1.2;
+		opacity: 0.16;
+		pointer-events: none;
+	}
+	.hero-inhalt {
+		position: relative;
+	}
+	.hero h1 {
+		max-width: 19ch;
+		color: var(--head-text);
+		font-size: clamp(2.4rem, 7vw, 4.4rem);
+		line-height: 1.05;
+		letter-spacing: -0.01em;
+	}
+	.lead {
+		max-width: 52ch;
+		margin: 1.5rem 0 2rem;
+		font-size: 1.2rem;
+		line-height: 1.6;
+	}
+	.knopf {
+		display: inline-block;
+		padding: 0.85rem 1.6rem;
+		background: var(--highlight);
+		color: var(--on-highlight);
+		border-radius: 8px;
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.knopf:hover {
+		color: var(--on-highlight);
+		background: var(--highlight-hover);
+	}
+	.knopf:focus-visible {
+		outline-color: var(--head-text);
+	}
+
+	/* Bereiche */
+	.bereich {
+		padding: 4rem 0;
+	}
+	.bereich h2 {
+		margin: 0 0 2rem;
+	}
+	.themen {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+		gap: 1.5rem;
+	}
+	.thema {
+		padding: 1.5rem;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-left: 6px solid var(--accent);
+		border-radius: 4px 12px 12px 4px;
+	}
+	.thema h3 {
+		margin: 0 0 0.4rem;
+	}
+	.thema p {
+		margin: 0 0 1rem;
+		color: var(--muted);
+	}
+	.thema ul {
+		margin: 0;
+		padding-left: 1.1rem;
+	}
+
+	.methode {
+		background: var(--surface-2);
+		border-top: 1px solid var(--line);
+	}
+	.methode dl {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 2rem;
+		margin: 0 0 2rem;
+	}
+	.methode dt {
+		margin-bottom: 0.4rem;
+		font-family: var(--font-head);
+		font-size: 1.2rem;
+		font-weight: 700;
+	}
+	.methode dd {
+		margin: 0;
+		color: var(--muted);
+	}
+
+	main.home + :global(footer) {
+		margin-top: 0;
+	}
+	:global(:root) {
+		--on-highlight: #ffffff;
+		--highlight-hover: #983b0b;
+	}
+	@media (prefers-color-scheme: dark) {
+		:global(:root) {
+			--on-highlight: #121a15;
+			--highlight-hover: #f7a46f;
+		}
+	}
+	@media (max-width: 720px) {
+		.hero {
+			padding: 3rem 0 3.5rem;
+		}
+		.bereich {
+			padding: 2.5rem 0;
+		}
+	}
+</style>
