@@ -83,9 +83,6 @@ textarea {
 input {
 	font-size: 16px;
 }
-table {
-	width: 100%;
-}
 img {
 	max-width: 100%;
 	height: auto;
@@ -138,4 +135,18 @@ hr {
 	clip-path: inset(50%);
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
+}
+
+/* Tabellen auf schmalen Bildschirmen seitlich scrollbar statt die Seite zu verbreitern */
+table {
+	border-collapse: collapse;
+}
+.tabelle {
+	max-width: 100%;
+	overflow-x: auto;
+}
+th, td {
+	padding: 0.4em 0.8em;
+	border: 1px solid rgb(var(--gray-light));
+	text-align: left;
 }
