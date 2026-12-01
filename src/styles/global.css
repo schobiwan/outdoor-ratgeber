@@ -1,4 +1,4 @@
-/* Outdoorkompass – Theme „Signal“: Tintenblau, kühles Grau, Signalgelb; Barlow (selbst gehostet). Hell und dunkel, Kontraste nach WCAG AA. */
+/* Outdoorkompass – Theme „Revier“: Tannengrün, warmes Sand, Signalorange; Barlow (selbst gehostet). Hell und dunkel, Kontraste nach WCAG AA. */
 
 @font-face {
 	font-family: 'Barlow';
@@ -40,37 +40,37 @@
 
 :root {
 	color-scheme: light dark;
-	--bg: #f2f5f7;
+	--bg: #f3f1ea;
 	--surface: #ffffff;
-	--surface-2: #e4eaef;
-	--text: #101b26;
-	--muted: #445462;
-	--accent: #1a4d80;
-	--accent-hover: #0e3357;
-	--highlight: #ffc21a;
-	--focus: #1a4d80;
-	--on-highlight: #101b26;
-	--highlight-hover: #ffd54d;
-	--line: #cdd6de;
-	--head-bg: #12283d;
-	--head-text: #f2f5f7;
+	--surface-2: #e7e4d8;
+	--text: #1c261f;
+	--muted: #4a554b;
+	--accent: #2d5a3a;
+	--accent-hover: #1d3d27;
+	--highlight: #f08a24;
+	--focus: #2d5a3a;
+	--on-highlight: #1c261f;
+	--highlight-hover: #f6a050;
+	--line: #d6d2c2;
+	--head-bg: #1f3a2c;
+	--head-text: #f3f1ea;
 	--shadow: none;
 	--font-text: 'Barlow', 'Barlow Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 	--font-head: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', 'Barlow', system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #0d151d;
-		--surface: #16212b;
-		--surface-2: #1e2c39;
-		--text: #e6ecf1;
-		--muted: #a9b7c3;
-		--accent: #80b9f2;
-		--accent-hover: #b0d5f9;
-		--focus: #ffc21a;
-		--line: #2c3b49;
-		--head-bg: #08101a;
-		--head-text: #e6ecf1;
+		--bg: #0f1611;
+		--surface: #17211a;
+		--surface-2: #1f2c23;
+		--text: #e8ede6;
+		--muted: #aebcaf;
+		--accent: #8fcf9f;
+		--accent-hover: #b7e3c2;
+		--focus: #f08a24;
+		--line: #2d3c31;
+		--head-bg: #0a120d;
+		--head-text: #e8ede6;
 	}
 }
 
