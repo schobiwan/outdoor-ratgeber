@@ -5,7 +5,10 @@ import HeaderLink from './HeaderLink.astro';
 
 <header>
 	<nav aria-label="Hauptmenü">
-		<a class="brand" href="/">{SITE_TITLE}</a>
+		<a class="brand" href="/">
+			<svg class="logo" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 4.5l3 7.5-3 7.5-3-7.5z" fill="var(--highlight)" /><path d="M12 19.5l-3-7.5h6z" fill="currentColor" opacity="0.55" /></svg>
+			<span>{SITE_TITLE}</span>
+		</a>
 		<div class="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog/">Ratgeber</HeaderLink>
@@ -39,6 +42,9 @@ import HeaderLink from './HeaderLink.astro';
 		outline-color: var(--head-text);
 	}
 	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
 		padding: 0.9rem 0;
 		font-family: var(--font-head);
 		font-size: 1.3rem;

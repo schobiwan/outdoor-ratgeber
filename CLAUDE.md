@@ -1,4 +1,4 @@
-# Outdoor-Ratgeber – Arbeitsregeln für Claude
+# Outdoorkompass – Arbeitsregeln für Claude
 
 Statische Astro-Seite (Ratgeber mit Vergleichstabellen für Camping, Angeln, Jagdausrüstung ohne Waffen/Munition). Betreiber: Nico Schober, Antworten auf Deutsch, Anrede „Nico“.
 
