@@ -45,7 +45,7 @@ const themen = [
 		<Header />
 		<main class="home">
 			<section class="hero">
-				<Image class="hero-foto" src={heroFoto} alt="" widths={[640, 1024, 1600]} sizes="100vw" format="webp" quality={60} loading="eager" fetchpriority="high" />
+				<Image class="hero-foto" src={heroFoto} alt="" widths={[480, 800, 1100]} sizes="100vw" format="webp" quality={35} loading="eager" fetchpriority="high" />
 				<div class="wrap hero-inhalt">
 					<div class="hero-text">
 						<h1>Outdoor-Ausrüstung vergleichen, bevor du kaufst</h1>
@@ -87,7 +87,7 @@ const themen = [
 					<div class="themen">
 						{themen.map((t) => (
 							<div class="thema">
-								<Image class="thema-foto" src={t.foto} alt="" widths={[400, 640, 800]} sizes="(min-width: 1040px) 330px, 90vw" format="webp" quality={65} loading="lazy" />
+								<Image class="thema-foto" src={t.foto} alt="" widths={[400, 640, 800]} sizes="(min-width: 1040px) 330px, 90vw" format="webp" quality={55} loading="lazy" />
 								<h3>{t.name}</h3>
 								<p>{t.text}</p>
 								<ul>
@@ -190,7 +190,10 @@ const themen = [
 		padding: 0.85rem 1.6rem;
 		background: var(--highlight);
 		color: var(--on-highlight);
-		border-radius: 8px;
+		border-radius: 3px;
+		font-family: var(--font-head);
+		font-size: 1.2rem;
+		letter-spacing: 0.02em;
 		font-weight: 700;
 		text-decoration: none;
 	}
@@ -199,6 +202,9 @@ const themen = [
 		background: var(--highlight-hover);
 	}
 	.knopf:focus-visible {
+		outline-color: var(--focus);
+	}
+	.hero .knopf:focus-visible {
 		outline-color: var(--head-text);
 	}
 
@@ -219,8 +225,8 @@ const themen = [
 		padding: 1.5rem;
 		background: var(--surface);
 		border: 1px solid var(--line);
-		border-radius: 12px;
-		box-shadow: var(--shadow);
+		border-radius: 3px;
+		border-top: 4px solid var(--highlight);
 	}
 	.thema-name {
 		margin: 0 0 0.2rem;
@@ -277,7 +283,7 @@ const themen = [
 		background: var(--surface);
 		border: 1px solid var(--line);
 		border-left: 6px solid var(--accent);
-		border-radius: 4px 12px 12px 4px;
+		border-radius: 3px;
 	}
 	.thema-foto {
 		display: block;
@@ -322,16 +328,6 @@ const themen = [
 
 	main.home + :global(footer) {
 		margin-top: 0;
-	}
-	:global(:root) {
-		--on-highlight: #ffffff;
-		--highlight-hover: #983b0b;
-	}
-	@media (prefers-color-scheme: dark) {
-		:global(:root) {
-			--on-highlight: #121a15;
-			--highlight-hover: #f7a46f;
-		}
 	}
 	@media (max-width: 720px) {
 		.hero {

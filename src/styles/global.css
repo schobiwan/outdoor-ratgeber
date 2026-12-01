@@ -1,36 +1,76 @@
-/* Outdoorkompass – Theme „Waldrand“: Waldgrün, Sand, Orange. Hell und dunkel, Kontraste nach WCAG AA. */
+/* Outdoorkompass – Theme „Signal“: Tintenblau, kühles Grau, Signalgelb; Barlow (selbst gehostet). Hell und dunkel, Kontraste nach WCAG AA. */
+
+@font-face {
+	font-family: 'Barlow';
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	src: url('../assets/fonts/barlow-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Barlow Fallback';
+	src: local('Arial');
+	size-adjust: 96%;
+	ascent-override: 100%;
+	descent-override: 20%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Barlow Condensed Fallback';
+	src: local('Arial Narrow'), local('Arial');
+	size-adjust: 92%;
+	ascent-override: 100%;
+	descent-override: 20%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Barlow';
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+	src: url('../assets/fonts/barlow-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Barlow Condensed';
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	src: url('../assets/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2');
+}
 
 :root {
 	color-scheme: light dark;
-	--bg: #f7f4ec;
+	--bg: #f2f5f7;
 	--surface: #ffffff;
-	--surface-2: #eee9db;
-	--text: #1d2822;
-	--muted: #4a574e;
-	--accent: #2c5a3a;
-	--accent-hover: #1a3d27;
-	--highlight: #b84a12;
-	--line: #d6cfbb;
-	--head-bg: #23402e;
-	--head-text: #f7f4ec;
-	--shadow: 0 1px 2px rgba(29, 40, 34, 0.08), 0 6px 18px rgba(29, 40, 34, 0.08);
-	--font-text: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-	--font-head: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+	--surface-2: #e4eaef;
+	--text: #101b26;
+	--muted: #445462;
+	--accent: #1a4d80;
+	--accent-hover: #0e3357;
+	--highlight: #ffc21a;
+	--focus: #1a4d80;
+	--on-highlight: #101b26;
+	--highlight-hover: #ffd54d;
+	--line: #cdd6de;
+	--head-bg: #12283d;
+	--head-text: #f2f5f7;
+	--shadow: none;
+	--font-text: 'Barlow', 'Barlow Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+	--font-head: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', 'Barlow', system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #121a15;
-		--surface: #1b2620;
-		--surface-2: #243229;
-		--text: #e9e6da;
-		--muted: #b6c0b8;
-		--accent: #8fd19e;
-		--accent-hover: #b8e8c2;
-		--highlight: #f0894a;
-		--line: #34453a;
-		--head-bg: #0d1410;
-		--head-text: #e9e6da;
-		--shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+		--bg: #0d151d;
+		--surface: #16212b;
+		--surface-2: #1e2c39;
+		--text: #e6ecf1;
+		--muted: #a9b7c3;
+		--accent: #80b9f2;
+		--accent-hover: #b0d5f9;
+		--focus: #ffc21a;
+		--line: #2c3b49;
+		--head-bg: #08101a;
+		--head-text: #e6ecf1;
 	}
 }
 
@@ -42,8 +82,8 @@
 body {
 	margin: 0;
 	font-family: var(--font-text);
-	font-size: 18px;
-	line-height: 1.65;
+	font-size: 19px;
+	line-height: 1.6;
 	color: var(--text);
 	background: var(--bg);
 	overflow-wrap: break-word;
@@ -63,18 +103,19 @@ h6 {
 	margin: 2em 0 0.5em;
 	font-family: var(--font-head);
 	font-weight: 700;
-	line-height: 1.2;
+	line-height: 1.1;
+	letter-spacing: 0.005em;
 	color: var(--text);
 }
 h1 {
 	margin-top: 0;
-	font-size: clamp(2rem, 5vw, 2.8rem);
+	font-size: clamp(2.3rem, 5.5vw, 3.2rem);
 }
 h2 {
-	font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+	font-size: clamp(1.75rem, 4vw, 2.2rem);
 }
 h3 {
-	font-size: 1.35rem;
+	font-size: 1.55rem;
 }
 h4,
 h5,
@@ -106,14 +147,14 @@ a:hover {
 	text-decoration-thickness: 0.14em;
 }
 :focus-visible {
-	outline: 3px solid var(--highlight);
+	outline: 3px solid var(--focus);
 	outline-offset: 3px;
 	border-radius: 2px;
 }
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 10px;
+	border-radius: 3px;
 }
 code {
 	padding: 0.1em 0.35em;
@@ -125,7 +166,7 @@ pre {
 	padding: 1.2em;
 	overflow-x: auto;
 	background: var(--surface-2);
-	border-radius: 10px;
+	border-radius: 3px;
 }
 pre > code {
 	all: unset;
@@ -149,7 +190,7 @@ hr {
 	overflow-x: auto;
 	background: var(--surface);
 	border: 1px solid var(--line);
-	border-radius: 10px;
+	border-radius: 3px;
 	box-shadow: var(--shadow);
 }
 table {
