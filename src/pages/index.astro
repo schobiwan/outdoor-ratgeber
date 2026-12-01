@@ -4,6 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { produkte } from '../data/produkte';
 
 const posts = await getCollection('blog');
 const nachId = (id: string) => posts.find((p) => p.id === id);
@@ -53,7 +54,33 @@ const ringe = Array.from({ length: 11 }, (_, i) => {
 				<div class="wrap hero-inhalt">
 					<h1>Outdoor-Ausrüstung vergleichen, bevor du kaufst</h1>
 					<p class="lead">Unabhängige Kaufberatung für Camping, Angeln und Jagd. Die Vergleichstabellen nutzen Daten von Hersteller- und Händlerseiten, ohne Preise, die morgen schon veraltet sind.</p>
-					<p><a class="knopf" href="/blog/">Alle Ratgeber ansehen</a></p>
+					<p><a class="knopf" href="#empfehlungen">Empfehlungen ansehen</a></p>
+				</div>
+			</section>
+
+			<section class="bereich" aria-labelledby="empfehlungen">
+				<div class="wrap">
+					<h2 id="empfehlungen">Unsere Empfehlungen für den Einstieg</h2>
+					<p class="intro">Sechs Produkte aus unseren Vergleichen, jeweils mit den wichtigsten Daten und der Frage, für wen sie passen.</p>
+					<div class="produkte">
+						{produkte.map((p) => (
+							<article class="produkt">
+								<p class="thema-name">{p.thema}</p>
+								<h3>{p.name}</h3>
+								<dl>
+									{p.fakten.map(([k, v]) => (
+										<div><dt>{k}</dt><dd>{v}</dd></div>
+									))}
+								</dl>
+								<p class="passt"><strong>Passt, wenn</strong> {p.passtWenn}</p>
+								{p.affiliateUrl ? (
+									<a class="knopf klein" href={p.affiliateUrl} rel="sponsored noopener" target="_blank">Zum Angebot*<span class="sr-only"> für {p.name}</span></a>
+								) : (
+									<a class="knopf klein" href={`/blog/${p.ratgeber}/`}>Im Vergleich ansehen<span class="sr-only">: {p.name}</span></a>
+								)}
+							</article>
+						))}
+					</div>
 				</div>
 			</section>
 
@@ -82,7 +109,7 @@ const ringe = Array.from({ length: 11 }, (_, i) => {
 					<dl>
 						<div>
 							<dt>Daten aus Herstellerquellen</dt>
-							<dd>Gewicht, Maße und Temperaturangaben stammen von Hersteller- und Händlerseiten. Fehlt eine Angabe, steht „nicht angegeben“ in der Tabelle.</dd>
+							<dd>Gewicht, Maße und Temperaturangaben stammen von Hersteller- und Händlerseiten. Wir testen die Produkte nicht selbst. Fehlt eine Angabe, steht „nicht angegeben“ in der Tabelle.</dd>
 						</div>
 						<div>
 							<dt>Keine Preise in Tabellen</dt>
@@ -164,6 +191,63 @@ const ringe = Array.from({ length: 11 }, (_, i) => {
 	}
 	.knopf:focus-visible {
 		outline-color: var(--head-text);
+	}
+
+	/* Produktempfehlungen */
+	.intro {
+		max-width: 60ch;
+		margin: -1rem 0 2rem;
+		color: var(--muted);
+	}
+	.produkte {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 1.5rem;
+	}
+	.produkt {
+		display: flex;
+		flex-direction: column;
+		padding: 1.5rem;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		box-shadow: var(--shadow);
+	}
+	.thema-name {
+		margin: 0 0 0.2rem;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+	.produkt h3 {
+		margin: 0 0 1rem;
+		font-size: 1.4rem;
+	}
+	.produkt dl {
+		margin: 0 0 1rem;
+	}
+	.produkt dl div {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.4rem 0;
+		border-bottom: 1px solid var(--line);
+		font-size: 0.95rem;
+	}
+	.produkt dt {
+		color: var(--muted);
+	}
+	.produkt dd {
+		margin: 0;
+		text-align: right;
+		font-weight: 600;
+	}
+	.passt {
+		flex: 1;
+		margin-bottom: 1.25rem;
+	}
+	.knopf.klein {
+		align-self: flex-start;
+		padding: 0.65rem 1.2rem;
 	}
 
 	/* Bereiche */
