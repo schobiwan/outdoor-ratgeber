@@ -100,7 +100,7 @@ h3,
 h4,
 h5,
 h6 {
-	margin: 2em 0 0.5em;
+	margin: 1.15em 0 0.4em;
 	font-family: var(--font-head);
 	font-weight: 500;
 	line-height: 1.15;
