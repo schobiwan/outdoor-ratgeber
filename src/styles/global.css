@@ -1,76 +1,84 @@
-/* Outdoorkompass – Theme „Revier“: Tannengrün, warmes Sand, Signalorange; Barlow (selbst gehostet). Hell und dunkel, Kontraste nach WCAG AA. */
+/* Outdoorkompass – Theme „Topo“: Seen-Petrol, kühles Graugrün, Signalorange als Punkt; Newsreader und Hanken Grotesk (selbst gehostet). Hell und dunkel, Kontraste nach WCAG AA. */
 
 @font-face {
-	font-family: 'Barlow';
+	font-family: 'Hanken Grotesk';
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
-	src: url('../assets/fonts/barlow-latin-400-normal.woff2') format('woff2');
+	src: url('../assets/fonts/hanken-grotesk-latin-400-normal.woff2') format('woff2');
 }
 @font-face {
-	font-family: 'Barlow Fallback';
-	src: local('Arial');
-	size-adjust: 96%;
-	ascent-override: 100%;
-	descent-override: 20%;
-	line-gap-override: 0%;
-}
-@font-face {
-	font-family: 'Barlow Condensed Fallback';
-	src: local('Arial Narrow'), local('Arial');
-	size-adjust: 92%;
-	ascent-override: 100%;
-	descent-override: 20%;
-	line-gap-override: 0%;
-}
-@font-face {
-	font-family: 'Barlow';
+	font-family: 'Hanken Grotesk';
 	font-weight: 600;
 	font-style: normal;
 	font-display: swap;
-	src: url('../assets/fonts/barlow-latin-600-normal.woff2') format('woff2');
+	src: url('../assets/fonts/hanken-grotesk-latin-600-normal.woff2') format('woff2');
 }
 @font-face {
-	font-family: 'Barlow Condensed';
+	font-family: 'Newsreader';
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	src: url('../assets/fonts/newsreader-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Newsreader';
 	font-weight: 500;
 	font-style: normal;
 	font-display: swap;
-	src: url('../assets/fonts/barlow-condensed-latin-500-normal.woff2') format('woff2');
+	src: url('../assets/fonts/newsreader-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Hanken Fallback';
+	src: local('Arial');
+	size-adjust: 100%;
+	ascent-override: 96%;
+	descent-override: 24%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Newsreader Fallback';
+	src: local('Georgia');
+	size-adjust: 96%;
+	ascent-override: 94%;
+	descent-override: 26%;
+	line-gap-override: 0%;
 }
 
 :root {
 	color-scheme: light dark;
-	--bg: #f3f1ea;
+	--bg: #eef2ee;
 	--surface: #ffffff;
-	--surface-2: #e7e4d8;
-	--text: #1c261f;
-	--muted: #4a554b;
-	--accent: #2d5a3a;
-	--accent-hover: #1d3d27;
-	--highlight: #f08a24;
-	--focus: #2d5a3a;
-	--on-highlight: #1c261f;
-	--highlight-hover: #f6a050;
-	--line: #d6d2c2;
-	--head-bg: #1f3a2c;
-	--head-text: #f3f1ea;
+	--surface-2: #e1e9e4;
+	--text: #14302f;
+	--muted: #46605e;
+	--accent: #1c6b66;
+	--accent-hover: #14302f;
+	--highlight: #1c6b66;
+	--on-highlight: #ffffff;
+	--highlight-hover: #14302f;
+	--signal: #e0731a;
+	--focus: #1c6b66;
+	--line: #cfdad5;
 	--shadow: none;
-	--font-text: 'Barlow', 'Barlow Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-	--font-head: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', 'Barlow', system-ui, sans-serif;
+	--font-text: 'Hanken Grotesk', 'Hanken Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+	--font-head: 'Newsreader', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
 }
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #0f1611;
-		--surface: #17211a;
-		--surface-2: #1f2c23;
-		--text: #e8ede6;
-		--muted: #aebcaf;
-		--accent: #8fcf9f;
-		--accent-hover: #b7e3c2;
-		--focus: #f08a24;
-		--line: #2d3c31;
-		--head-bg: #0a120d;
-		--head-text: #e8ede6;
+		--bg: #0e1716;
+		--surface: #15211f;
+		--surface-2: #1b2a28;
+		--text: #e6efec;
+		--muted: #a9bdb9;
+		--accent: #7fd0c8;
+		--accent-hover: #a8e3dd;
+		--highlight: #7fd0c8;
+		--on-highlight: #0e1716;
+		--highlight-hover: #a8e3dd;
+		--signal: #f0a45a;
+		--focus: #f0a45a;
+		--line: #2a3d3a;
 	}
 }
 
@@ -104,18 +112,20 @@ h6 {
 	font-family: var(--font-head);
 	font-weight: 500;
 	line-height: 1.15;
-	letter-spacing: 0.01em;
+	letter-spacing: -0.01em;
 	color: var(--text);
 }
 h1 {
 	margin-top: 0;
-	font-size: clamp(2.3rem, 5.5vw, 3.2rem);
+	font-size: clamp(2.1rem, 5vw, 3rem);
+	font-weight: 400;
 }
 h2 {
-	font-size: clamp(1.75rem, 4vw, 2.2rem);
+	font-size: clamp(1.6rem, 3.6vw, 2.15rem);
+	font-weight: 400;
 }
 h3 {
-	font-size: 1.55rem;
+	font-size: 1.4rem;
 }
 h4,
 h5,
