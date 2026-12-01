@@ -42,17 +42,28 @@ const jsonLd = [
 				max-width: none;
 				padding: 0;
 			}
+			.hero-image {
+				width: 1040px;
+				max-width: 100%;
+				margin: 0 auto;
+				padding: 0 1.25rem;
+			}
 			.hero-image img {
 				display: block;
-				margin: 0 auto;
+				width: 100%;
+				height: auto;
 				border-radius: 0 0 3px 3px;
 				box-shadow: var(--shadow);
 			}
 			.prose {
-				width: 760px;
+				width: 1040px;
 				max-width: 100%;
 				margin: 0 auto;
 				padding: 2.5rem 1.25rem 3rem;
+			}
+			/* Lesebreite begrenzen, Textkante bleibt auf der Linie von Kopfzeile und Bildern */
+			.prose > :global(*) {
+				max-width: 760px;
 			}
 			.title {
 				margin-bottom: 1.5rem;

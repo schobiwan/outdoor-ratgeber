@@ -16,9 +16,6 @@ const posts = (await getCollection('blog')).sort(
 	<head>
 		<BaseHead title={`Ratgeber – ${SITE_TITLE}`} description="Alle Kaufberatungen im Überblick: Camping, Angeln und Jagdausrüstung mit Vergleichstabellen." />
 		<style>
-			main {
-				width: 960px;
-			}
 			ul {
 				display: grid;
 				grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
