@@ -7,11 +7,15 @@ import { defineConfig } from 'astro/config';
 
 // Tabellen in einen fokussierbaren, scrollbaren Bereich packen (Barrierefreiheit: Tastatur-Scrollen auf schmalen Bildschirmen)
 function rehypeTabellen() {
+	const text = (n) => (n.type === 'text' ? n.value : (n.children || []).map(text).join(''));
 	const walk = (node) => {
 		if (!node.children) return;
+		let letzteUeberschrift = '';
 		node.children = node.children.map((k) => {
+			if (k.type === 'element' && /^h[1-6]$/.test(k.tagName)) letzteUeberschrift = text(k).trim();
 			if (k.type === 'element' && k.tagName === 'table') {
-				return { type: 'element', tagName: 'div', properties: { className: ['tabelle'], tabindex: 0, role: 'region', ariaLabel: 'Vergleichstabelle, seitlich scrollbar' }, children: [k] };
+				const label = (letzteUeberschrift ? letzteUeberschrift + ': ' : '') + 'Vergleichstabelle, seitlich scrollbar';
+				return { type: 'element', tagName: 'div', properties: { className: ['tabelle'], tabindex: 0, role: 'region', ariaLabel: label }, children: [k] };
 			}
 			walk(k);
 			return k;
