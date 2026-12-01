@@ -47,9 +47,11 @@ const themen = [
 			<section class="hero">
 				<Image class="hero-foto" src={heroFoto} alt="" widths={[640, 1024, 1600]} sizes="100vw" format="webp" quality={60} loading="eager" fetchpriority="high" />
 				<div class="wrap hero-inhalt">
-					<h1>Outdoor-Ausrüstung vergleichen, bevor du kaufst</h1>
-					<p class="lead">Unabhängige Kaufberatung für Camping, Angeln und Jagd. Die Vergleichstabellen nutzen Daten von Hersteller- und Händlerseiten, ohne Preise, die morgen schon veraltet sind.</p>
-					<p><a class="knopf" href="#empfehlungen">Empfehlungen ansehen</a></p>
+					<div class="hero-text">
+						<h1>Outdoor-Ausrüstung vergleichen, bevor du kaufst</h1>
+						<p class="lead">Unabhängige Kaufberatung für Camping, Angeln und Jagd. Vergleichstabellen mit Daten von Hersteller- und Händlerseiten, ohne veraltete Preise.</p>
+					</div>
+					<a class="knopf" href="#empfehlungen">Empfehlungen ansehen</a>
 				</div>
 			</section>
 
@@ -141,7 +143,7 @@ const themen = [
 	.hero {
 		position: relative;
 		overflow: hidden;
-		padding: 2.25rem 0 2.75rem;
+		padding: 1.5rem 0;
 		background: var(--head-bg);
 		color: var(--head-text);
 	}
@@ -163,25 +165,27 @@ const themen = [
 	.hero-inhalt {
 		position: relative;
 		z-index: 2;
-	}
-	.hero-inhalt p:last-child {
-		margin-bottom: 0;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem 2.5rem;
 	}
 	.hero h1 {
-		max-width: 24ch;
+		max-width: 30ch;
 		margin-bottom: 0;
 		color: var(--head-text);
-		font-size: clamp(1.9rem, 5vw, 3rem);
+		font-size: clamp(1.6rem, 4vw, 2.3rem);
 		line-height: 1.05;
 		letter-spacing: -0.01em;
 	}
 	.lead {
-		max-width: 52ch;
-		margin: 1rem 0 1.5rem;
-		font-size: 1.1rem;
-		line-height: 1.6;
+		max-width: 68ch;
+		margin: 0.6rem 0 0;
+		font-size: 1rem;
+		line-height: 1.5;
 	}
 	.knopf {
+		flex: none;
 		display: inline-block;
 		padding: 0.85rem 1.6rem;
 		background: var(--highlight);
@@ -331,7 +335,11 @@ const themen = [
 	}
 	@media (max-width: 720px) {
 		.hero {
-			padding: 1.75rem 0 2rem;
+			padding: 1.25rem 0 1.5rem;
+		}
+		.hero-inhalt {
+			flex-direction: column;
+			align-items: flex-start;
 		}
 		.bereich {
 			padding: 2.5rem 0;
