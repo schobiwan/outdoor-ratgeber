@@ -43,10 +43,10 @@ const jsonLd = [
 				padding: 0;
 			}
 			.hero-image {
-				width: 1040px;
+				width: var(--breite);
 				max-width: 100%;
 				margin: 0 auto;
-				padding: 0 1.25rem;
+				padding: 0 var(--rand);
 			}
 			.hero-image img {
 				display: block;
@@ -56,14 +56,14 @@ const jsonLd = [
 				box-shadow: var(--shadow);
 			}
 			.prose {
-				width: 1040px;
+				width: var(--breite);
 				max-width: 100%;
 				margin: 0 auto;
-				padding: 2.5rem 1.25rem 3rem;
+				padding: 2.5rem var(--rand) 3rem;
 			}
 			/* Lesebreite begrenzen, Textkante bleibt auf der Linie von Kopfzeile und Bildern */
 			.prose > :global(*) {
-				max-width: 760px;
+				max-width: var(--lesebreite);
 			}
 			.title {
 				margin-bottom: 1.5rem;

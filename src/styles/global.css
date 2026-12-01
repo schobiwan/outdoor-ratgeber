@@ -60,6 +60,9 @@
 	--signal: #e0731a;
 	--focus: #1c6b66;
 	--line: #cfdad5;
+	--breite: 1040px;
+	--lesebreite: 760px;
+	--rand: 1.25rem;
 	--shadow: none;
 	--font-text: 'Hanken Grotesk', 'Hanken Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 	--font-head: 'Newsreader', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
@@ -97,10 +100,10 @@ body {
 	overflow-wrap: break-word;
 }
 main {
-	width: 1040px;
+	width: var(--breite);
 	max-width: 100%;
 	margin: 0 auto;
-	padding: 2.5rem 1.25rem 3rem;
+	padding: 2.5rem var(--rand) 3rem;
 }
 h1,
 h2,
