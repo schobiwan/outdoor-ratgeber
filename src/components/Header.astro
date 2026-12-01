@@ -4,10 +4,8 @@ import HeaderLink from './HeaderLink.astro';
 ---
 
 <header>
-	<nav>
-		<h2>
-			<a href="/">{SITE_TITLE}</a>
-		</h2>
+	<nav aria-label="Hauptmenü">
+		<a class="brand" href="/">{SITE_TITLE}</a>
 		<div class="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog/">Ratgeber</HeaderLink>
@@ -17,42 +15,49 @@ import HeaderLink from './HeaderLink.astro';
 </header>
 <style>
 	header {
-		margin: 0;
-		padding: 0 1em;
-		background: white;
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
-	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
-
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
+		background: var(--head-bg);
+		border-bottom: 4px solid var(--highlight);
 	}
 	nav {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
+		gap: 0 1.5rem;
+		max-width: 960px;
+		margin: 0 auto;
+		padding: 0 1.25rem;
 	}
 	nav a {
-		padding: 1em 0.5em;
-		color: var(--black);
-		border-bottom: 4px solid transparent;
+		color: var(--head-text);
 		text-decoration: none;
 	}
-	nav a.active {
-		text-decoration: none;
-		border-bottom-color: var(--accent);
+	nav a:hover {
+		color: var(--head-text);
 	}
-	.social-links,
-	.social-links a {
+	nav a:focus-visible {
+		outline-color: var(--head-text);
+	}
+	.brand {
+		padding: 0.9rem 0;
+		font-family: var(--font-head);
+		font-size: 1.3rem;
+		font-weight: 700;
+	}
+	.internal-links {
 		display: flex;
+		gap: 0.25rem;
 	}
-	@media (max-width: 720px) {
-		.social-links {
-			display: none;
-		}
+	.internal-links :global(a) {
+		padding: 1rem 0.6rem 0.75rem;
+		border-bottom: 3px solid transparent;
+	}
+	.internal-links :global(a:hover) {
+		border-bottom-color: var(--head-text);
+	}
+	.internal-links :global(a.active) {
+		border-bottom-color: var(--highlight);
+		font-weight: 700;
+		text-decoration: none;
 	}
 </style>

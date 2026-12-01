@@ -16,41 +16,38 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 		<BaseHead title={title} description={description} />
 		<style>
 			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
 				width: 100%;
+				max-width: none;
+				padding: 0;
 			}
 			.hero-image img {
 				display: block;
 				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
+				border-radius: 0 0 12px 12px;
+				box-shadow: var(--shadow);
 			}
 			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
+				width: 760px;
+				max-width: 100%;
+				margin: 0 auto;
+				padding: 2.5rem 1.25rem 3rem;
 			}
 			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
+				margin-bottom: 1.5rem;
 			}
 			.title h1 {
-				margin: 0 0 0.5em 0;
+				margin: 0 0 0.4em;
 			}
 			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
+				margin-bottom: 0.5rem;
+				color: var(--muted);
+				font-size: 0.95rem;
 			}
 			.last-updated-on {
 				font-style: italic;
+			}
+			.title hr {
+				margin-bottom: 0;
 			}
 		</style>
 	</head>
@@ -68,7 +65,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 							<FormattedDate date={pubDate} />
 							{updatedDate && (
 								<div class="last-updated-on">
-									Last updated on <FormattedDate date={updatedDate} />
+									Zuletzt aktualisiert am <FormattedDate date={updatedDate} />
 								</div>
 							)}
 						</div>

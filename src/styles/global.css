@@ -1,39 +1,58 @@
-/*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+/* Outdoor-Ratgeber – Theme „Waldrand“: Waldgrün, Sand, Orange. Hell und dunkel, Kontraste nach WCAG AA. */
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+	color-scheme: light dark;
+	--bg: #f7f4ec;
+	--surface: #ffffff;
+	--surface-2: #eee9db;
+	--text: #1d2822;
+	--muted: #4a574e;
+	--accent: #2c5a3a;
+	--accent-hover: #1a3d27;
+	--highlight: #b84a12;
+	--line: #d6cfbb;
+	--head-bg: #23402e;
+	--head-text: #f7f4ec;
+	--shadow: 0 1px 2px rgba(29, 40, 34, 0.08), 0 6px 18px rgba(29, 40, 34, 0.08);
+	--font-text: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--font-head: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #121a15;
+		--surface: #1b2620;
+		--surface-2: #243229;
+		--text: #e9e6da;
+		--muted: #b6c0b8;
+		--accent: #8fd19e;
+		--accent-hover: #b8e8c2;
+		--highlight: #f0894a;
+		--line: #34453a;
+		--head-bg: #0d1410;
+		--head-text: #e9e6da;
+		--shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
 }
 body {
-	font-family: var(--font-atkinson);
 	margin: 0;
-	padding: 0;
-	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
-	word-wrap: break-word;
+	font-family: var(--font-text);
+	font-size: 18px;
+	line-height: 1.65;
+	color: var(--text);
+	background: var(--bg);
 	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
 }
 main {
 	width: 720px;
-	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
+	max-width: 100%;
+	margin: 0 auto;
+	padding: 2.5rem 1.25rem 3rem;
 }
 h1,
 h2,
@@ -41,82 +60,121 @@ h3,
 h4,
 h5,
 h6 {
-	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
+	margin: 2em 0 0.5em;
+	font-family: var(--font-head);
+	font-weight: 700;
 	line-height: 1.2;
+	color: var(--text);
 }
 h1 {
-	font-size: 3.052em;
+	margin-top: 0;
+	font-size: clamp(2rem, 5vw, 2.8rem);
 }
 h2 {
-	font-size: 2.441em;
+	font-size: clamp(1.5rem, 3.5vw, 1.9rem);
 }
 h3 {
-	font-size: 1.953em;
+	font-size: 1.35rem;
 }
-h4 {
-	font-size: 1.563em;
+h4,
+h5,
+h6 {
+	font-size: 1.1rem;
 }
-h5 {
-	font-size: 1.25em;
+p,
+ul,
+ol {
+	margin: 0 0 1.1em;
+}
+li {
+	margin-bottom: 0.3em;
 }
 strong,
 b {
 	font-weight: 700;
 }
+small {
+	color: var(--muted);
+}
 a {
 	color: var(--accent);
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 0.18em;
 }
 a:hover {
-	color: var(--accent);
+	color: var(--accent-hover);
+	text-decoration-thickness: 0.14em;
 }
-p {
-	margin-bottom: 1em;
-}
-.prose p {
-	margin-bottom: 2em;
-}
-textarea {
-	width: 100%;
-	font-size: 16px;
-}
-input {
-	font-size: 16px;
+:focus-visible {
+	outline: 3px solid var(--highlight);
+	outline-offset: 3px;
+	border-radius: 2px;
 }
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
+	border-radius: 10px;
 }
 code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
+	padding: 0.1em 0.35em;
+	background: var(--surface-2);
+	border-radius: 4px;
+	font-size: 0.92em;
 }
 pre {
-	padding: 1.5em;
-	border-radius: 8px;
+	padding: 1.2em;
+	overflow-x: auto;
+	background: var(--surface-2);
+	border-radius: 10px;
 }
 pre > code {
 	all: unset;
 }
 blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0;
-	font-size: 1.333em;
+	margin: 1.5em 0;
+	padding: 0.2em 0 0.2em 1.1em;
+	border-left: 4px solid var(--highlight);
+	color: var(--muted);
 }
 hr {
 	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
+	border-top: 1px solid var(--line);
+	margin: 1.5em 0;
 }
-@media (max-width: 720px) {
-	body {
-		font-size: 18px;
-	}
-	main {
-		padding: 1em;
-	}
+
+/* Tabellen: seitlich scrollbar statt die Seite zu verbreitern */
+.tabelle {
+	max-width: 100%;
+	margin: 1.5em 0;
+	overflow-x: auto;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	box-shadow: var(--shadow);
+}
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95rem;
+	line-height: 1.45;
+}
+th,
+td {
+	padding: 0.65em 0.9em;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 1px solid var(--line);
+}
+th {
+	background: var(--surface-2);
+	font-weight: 700;
+	white-space: nowrap;
+}
+tbody tr:last-child td {
+	border-bottom: 0;
+}
+tbody tr:nth-child(even) {
+	background: color-mix(in srgb, var(--surface-2) 45%, transparent);
 }
 
 .sr-only {
@@ -127,26 +185,22 @@ hr {
 	height: 1px;
 	width: 1px;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
 	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
 	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
 
-/* Tabellen auf schmalen Bildschirmen seitlich scrollbar statt die Seite zu verbreitern */
-table {
-	border-collapse: collapse;
+@media (max-width: 720px) {
+	body {
+		font-size: 17px;
+	}
+	main {
+		padding-top: 1.5rem;
+	}
 }
-.tabelle {
-	max-width: 100%;
-	overflow-x: auto;
-}
-th, td {
-	padding: 0.4em 0.8em;
-	border: 1px solid rgb(var(--gray-light));
-	text-align: left;
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
 }
