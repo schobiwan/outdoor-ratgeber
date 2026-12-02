@@ -1,5 +1,5 @@
 ---
-title: 'Rucksäcke zum Wandern und Zelten: Volumen, Tragesystem und Gewicht'
+title: 'Wanderrucksack für Einsteiger: Volumen, Tragesystem, Gewicht'
 description: 'Wanderrucksack kaufen: Volumen je Tour, Rückenlänge messen, Hüftgurt und Zuladung erklärt, mit Vergleich von Deuter und Osprey und Antworten auf häufige Fragen.'
 pubDate: '2026-12-01'
 ---
