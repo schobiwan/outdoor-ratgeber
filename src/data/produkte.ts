@@ -1,6 +1,8 @@
 // Empfehlungen für die Startseite. Alle Angaben stammen aus den Ratgeber-Tabellen (Hersteller- und Händlerseiten).
 // Sobald ein Partnerprogramm freigegeben ist, hier die Werbe-URL bei `affiliateUrl` eintragen:
 // Der Knopf zeigt dann „Zum Angebot*“ und verlinkt mit rel="sponsored". Ohne URL führt er zum Ratgeber.
+// Produktbild: nur die von Amazon (SiteStripe/PA-API) oder dem Awin-Händler ausdrücklich bereitgestellte Bild-URL eintragen,
+// keine Kopien auf dem eigenen Server. Das Bild wird vom Händler-Server geladen (Referrer wird nicht gesendet).
 export interface Produkt {
 	name: string;
 	thema: string;
@@ -8,6 +10,7 @@ export interface Produkt {
 	passtWenn: string;
 	ratgeber: string; // Slug des Ratgebers
 	affiliateUrl?: string;
+	bild?: { url: string; breite: number; hoehe: number };
 }
 
 export const produkte: Produkt[] = [
