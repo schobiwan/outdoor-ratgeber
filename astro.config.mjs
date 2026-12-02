@@ -44,9 +44,20 @@ function rehypeTabellen() {
 	return (tree) => walk(tree);
 }
 
+// Werbelinks (Amazon, Awin) im Fließtext: rel="sponsored noopener" und neuer Tab.
+function rehypeWerbelinks() {
+	const walk = (n) => {
+		if (n.type === 'element' && n.tagName === 'a' && /^https:\/\/(www\.)?(amazon\.de|awin1\.com)\//.test(String(n.properties?.href || ''))) {
+			n.properties = { ...n.properties, rel: ['sponsored', 'noopener'], target: '_blank' };
+		}
+		(n.children || []).forEach(walk);
+	};
+	return (tree) => walk(tree);
+}
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://example.com',
-	markdown: { rehypePlugins: [rehypeTabellen] },
+	markdown: { rehypePlugins: [rehypeTabellen, rehypeWerbelinks] },
 	integrations: [mdx(), sitemap()],
 });

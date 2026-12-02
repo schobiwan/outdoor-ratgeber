@@ -41,8 +41,8 @@ Für den Einstieg beim Autocamping reicht in der Regel ein Kuppel- oder Tunnelze
 | Zelt | Typ | Personen | Gewicht | Wassersäule (Außenzelt) | Packmaß |
 |---|---|---|---|---|---|
 | Quechua MH100 (2 Personen) | Kuppelzelt | 2 | 2,6 kg | nicht geprüft | 58 × 16 × 16 cm |
-| Coleman Darwin 3 | Kuppelzelt | 3 | 3,4 kg | 3.000 mm | ø 15 × 48 cm |
-| Vaude Mark UL 3P | Tunnelzelt | 3 | 2,9 kg | 3.000 mm | 52 × 17 cm |
+| [Coleman Darwin 3*](https://www.amazon.de/s?k=Coleman+Darwin+3&tag=schobiwan-21) | Kuppelzelt | 3 | 3,4 kg | 3.000 mm | ø 15 × 48 cm |
+| [Vaude Mark UL 3P*](https://www.amazon.de/s?k=Vaude+Mark+UL+3P&tag=schobiwan-21) | Tunnelzelt | 3 | 2,9 kg | 3.000 mm | 52 × 17 cm |
 
 Die Werte stammen von Händler- und Herstellerseiten und können je nach Modelljahr abweichen. Preise ändern sich laufend und stehen deshalb nicht in der Tabelle.
 

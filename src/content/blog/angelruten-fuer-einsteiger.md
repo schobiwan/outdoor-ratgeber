@@ -41,9 +41,9 @@ Waidgerechtigkeit sind ungeschriebene Regeln, die auf Respekt vor dem Tier beruh
 
 | Rute | Länge | Wurfgewicht | Teile | Gewicht | Transportlänge |
 |---|---|---|---|---|---|
-| Shimano FX XT 1,80 m | 1,80 m | 3–14 g | 2 | 87 g | 95 cm |
-| Shimano FX XT 210 M | 2,10 m | 10–30 g | 2 | 116 g | nicht angegeben |
-| Shimano FX XT 240 MH | 2,40 m | 14–40 g | 2 | 189 g | nicht angegeben |
+| [Shimano FX XT 1,80 m*](https://www.amazon.de/s?k=Shimano+FX+XT+1,80+m&tag=schobiwan-21) | 1,80 m | 3–14 g | 2 | 87 g | 95 cm |
+| [Shimano FX XT 210 M*](https://www.amazon.de/s?k=Shimano+FX+XT+210+M&tag=schobiwan-21) | 2,10 m | 10–30 g | 2 | 116 g | nicht angegeben |
+| [Shimano FX XT 240 MH*](https://www.amazon.de/s?k=Shimano+FX+XT+240+MH&tag=schobiwan-21) | 2,40 m | 14–40 g | 2 | 189 g | nicht angegeben |
 | Daiwa Ninja X Jigger | 2,40 m | 8–35 g | 2 | 165 g | 126 cm |
 | Daiwa Ninja X Jiggerspin | 2,70 m | 8–35 g | 2 | 170 g | 139 cm |
 

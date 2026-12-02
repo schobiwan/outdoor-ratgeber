@@ -35,7 +35,7 @@ Anprobieren schlägt jedes Datenblatt. Laut Deuter ist das der einzige sichere W
 | Deuter Futura 26 | Tagesrucksack | 26 l | 1.300 g | 61 × 30 × 20 cm | 44–54 cm / 4–8 kg |
 | Deuter Futura 27 | Tagesrucksack | 27 l | 1.250–1.330 g | 52–55 × 28 × 20–23 cm | 44–54 cm / 4–8 kg |
 | Deuter Aircontact Core 50+10 | Trekking | 50 l + 10 l | 2.310 g | 82 × 33 × 27 cm | 42–62 cm / 10–20 kg |
-| Osprey Rook 65 | Trekking | 65 l | 1.680 g | 75 × 38 × 41 cm | verstellbar / nicht angegeben |
+| [Osprey Rook 65*](https://www.amazon.de/s?k=Osprey+Rook+65&tag=schobiwan-21) | Trekking | 65 l | 1.680 g | 75 × 38 × 41 cm | verstellbar / nicht angegeben |
 
 Die Werte stammen von Hersteller- und Händlerseiten (Deuter, Bergfreunde, Bergzeit, Bike24) und weichen je nach Modelljahr ab. Beim Futura 27 nennen Händler und Hersteller leicht unterschiedliche Gewichte und Maße, deshalb stehen dort Spannen. Preise ändern sich laufend und stehen deshalb nicht in der Tabelle.
 

@@ -21,7 +21,7 @@ Zwei Dinge begleiten dich bei jedem Ansitz: ein gutes Fernglas und Kleidung, die
 | Fernglas | Vergrößerung × Objektiv | Gewicht | Sehfeld auf 1.000 m | Naheinstellgrenze |
 |---|---|---|---|---|
 | Zeiss Terra ED Pocket 8x25 | 8 × 25 | 310 g | 119 m | nicht angegeben |
-| Vortex Diamondback HD 8x42 | 8 × 42 | 618 g | 130 m | 1,8 m |
+| [Vortex Diamondback HD 8x42*](https://www.amazon.de/dp/B07V3L3KFC?tag=schobiwan-21) | 8 × 42 | 618 g | 130 m | 1,8 m |
 | Vortex Viper HD 8x42 | 8 × 42 | 695 g | 136 m | 1,5 m |
 | Zeiss Terra ED 8x42 | 8 × 42 | 725 g | 125 m | 1,6 m |
 | Steiner Wildlife 8x42 | 8 × 42 | 725 g | 125 m | 2,0 m |
