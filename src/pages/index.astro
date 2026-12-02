@@ -131,7 +131,7 @@ const jsonLd = [
 								)}
 								<p class="art">{p.thema}</p>
 								<p class="passt">Passt, wenn {p.passtWenn}</p>
-								<h3>{p.name}</h3>
+								<h3><a class="kachel-link" href={`/blog/${p.ratgeber}/#${p.anker ?? 'vergleich'}`}>{p.name}<span class="sr-only">: Vergleich im Ratgeber</span></a></h3>
 								<dl>
 									{p.fakten.map(([k, v]) => (
 										<div><dt>{k}</dt><dd>{v}</dd></div>
@@ -141,10 +141,10 @@ const jsonLd = [
 									{p.affiliateUrl ? (
 										<>
 											<a class="knopf" href={p.affiliateUrl} rel="sponsored noopener" target="_blank">Zum Angebot*<span class="sr-only"> für {p.name}</span></a>
-											<a class="textlink" href={`/blog/${p.ratgeber}/`}>Im Vergleich<span class="sr-only">: {p.name}</span></a>
+											<a class="textlink" href={`/blog/${p.ratgeber}/#${p.anker ?? 'vergleich'}`}>Zum Vergleich<span class="sr-only">: {p.name}</span></a>
 										</>
 									) : (
-										<a class="knopf leise" href={`/blog/${p.ratgeber}/`}>Im Vergleich ansehen<span class="sr-only">: {p.name}</span></a>
+										<a class="knopf leise" href={`/blog/${p.ratgeber}/#${p.anker ?? 'vergleich'}`}>Zum Vergleich<span class="sr-only">: {p.name}</span></a>
 									)}
 								</div>
 							</article>
@@ -367,6 +367,7 @@ const jsonLd = [
 		gap: 1.25rem;
 	}
 	.produkt {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		padding: 1rem;
@@ -466,7 +467,40 @@ const jsonLd = [
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
 	}
+	/* Ganze Kachel klickbar: der Produktname ist der Link, sein Klickbereich deckt die Kachel ab.
+	   Knopf und Textlink liegen darüber und bleiben eigene Ziele. */
+	.kachel-link {
+		color: inherit;
+		text-decoration: none;
+	}
+	.kachel-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: var(--r-karte);
+	}
+	.produkt {
+		transition: border-color 0.15s, box-shadow 0.15s;
+	}
+	.produkt:hover {
+		border-color: var(--accent);
+	}
+	.produkt:hover .kachel-link {
+		color: var(--accent);
+		text-decoration: underline;
+		text-decoration-thickness: 0.08em;
+		text-underline-offset: 0.18em;
+	}
+	.kachel-link:focus-visible {
+		outline: none;
+	}
+	.produkt:has(.kachel-link:focus-visible) {
+		outline: 0.1875rem solid var(--focus);
+		outline-offset: 0.1875rem;
+	}
 	.aktionen {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;

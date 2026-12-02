@@ -14,6 +14,7 @@ export interface Produkt {
 	fakten: [string, string][];
 	passtWenn: string;
 	ratgeber: string; // Slug des Ratgebers
+	anker?: string; // Überschrift-ID der Vergleichstabelle im Ratgeber, Standard „vergleich“
 	affiliateUrl?: string;
 	bild?: { url: string; breite: number; hoehe: number };
 }
@@ -64,6 +65,7 @@ export const produkte: Produkt[] = [
 		fakten: [['Gewicht', '618 g'], ['Sehfeld auf 1.000 m', '130 m'], ['Naheinstellgrenze', '1,8 m']],
 		passtWenn: 'du ein leichtes Allround-Glas für Ansitz und Naturbeobachtung suchst.',
 		ratgeber: 'jagd-fernglaeser-und-bekleidung',
+		anker: 'vergleich-ferngläser',
 		affiliateUrl: amazonUrl('B07V3L3KFC'),
 	},
 ];
