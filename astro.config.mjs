@@ -5,16 +5,36 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 
-// Tabellen in einen fokussierbaren, scrollbaren Bereich packen (Barrierefreiheit: Tastatur-Scrollen auf schmalen Bildschirmen)
+// Tabellen: in einen fokussierbaren Bereich packen (Tastatur-Scrollen) und jede Zelle mit ihrer Spaltenüberschrift
+// beschriften (data-label), damit sie auf schmalen Bildschirmen als Karte pro Zeile dargestellt werden kann.
+// Die ARIA-Rollen halten die Tabellensemantik, auch wenn das CSS die Tabelle in Blöcke umbaut.
 function rehypeTabellen() {
 	const text = (n) => (n.type === 'text' ? n.value : (n.children || []).map(text).join(''));
+	const elemente = (n, name) => (n.children || []).filter((k) => k.type === 'element' && k.tagName === name);
+	const beschriften = (tabelle) => {
+		const kopf = elemente(tabelle, 'thead')[0];
+		const labels = kopf ? elemente(elemente(kopf, 'tr')[0] || { children: [] }, 'th').map((th) => text(th).trim()) : [];
+		tabelle.properties = { ...tabelle.properties, role: 'table' };
+		for (const gruppe of [...elemente(tabelle, 'thead'), ...elemente(tabelle, 'tbody')]) {
+			gruppe.properties = { ...gruppe.properties, role: 'rowgroup' };
+			for (const zeile of elemente(gruppe, 'tr')) {
+				zeile.properties = { ...zeile.properties, role: 'row' };
+				(zeile.children || []).filter((z) => z.type === 'element').forEach((zelle, i) => {
+					const istKopf = zelle.tagName === 'th';
+					zelle.properties = { ...zelle.properties, role: istKopf ? 'columnheader' : 'cell' };
+					if (!istKopf && labels[i]) zelle.properties.dataLabel = labels[i];
+				});
+			}
+		}
+	};
 	const walk = (node) => {
 		if (!node.children) return;
 		let letzteUeberschrift = '';
 		node.children = node.children.map((k) => {
 			if (k.type === 'element' && /^h[1-6]$/.test(k.tagName)) letzteUeberschrift = text(k).trim();
 			if (k.type === 'element' && k.tagName === 'table') {
-				const label = (letzteUeberschrift ? letzteUeberschrift + ': ' : '') + 'Vergleichstabelle, seitlich scrollbar';
+				beschriften(k);
+				const label = (letzteUeberschrift ? letzteUeberschrift + ': ' : '') + 'Vergleichstabelle';
 				return { type: 'element', tagName: 'div', properties: { className: ['tabelle'], tabindex: 0, role: 'region', ariaLabel: label }, children: [k] };
 			}
 			walk(k);

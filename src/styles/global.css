@@ -245,6 +245,64 @@ tbody tr:nth-child(even) {
 }
 
 @media (max-width: 720px) {
+	/* Vergleichstabellen: eine Karte pro Zeile, Spaltenüberschrift vor jedem Wert */
+	.tabelle {
+		overflow: visible;
+		background: transparent;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	table,
+	tbody,
+	tr,
+	td {
+		display: block;
+	}
+	thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	tbody tr,
+	tbody tr:nth-child(even) {
+		margin-bottom: 1rem;
+		overflow: hidden;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 6px;
+	}
+	td {
+		display: grid;
+		grid-template-columns: minmax(6.5rem, 36%) 1fr;
+		gap: 0.75rem;
+		padding: 0.6rem 0.9rem;
+	}
+	td::before {
+		content: attr(data-label);
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+	td:first-child {
+		display: block;
+		padding: 0.75rem 0.9rem;
+		background: var(--surface-2);
+		font-family: var(--font-head);
+		font-size: 1.2rem;
+		font-weight: 500;
+		line-height: 1.25;
+	}
+	td:first-child::before {
+		content: none;
+	}
+	tbody tr:last-child td {
+		border-bottom: 1px solid var(--line);
+	}
+	tbody tr td:last-child {
+		border-bottom: 0;
+	}
 	body {
 		font-size: 17px;
 	}
