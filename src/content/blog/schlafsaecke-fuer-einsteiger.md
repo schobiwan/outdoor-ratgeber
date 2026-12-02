@@ -73,9 +73,16 @@ Nein. Sie beschreibt nur, ab wann es lebensgefährlich werden kann. Entscheidend
 
 Für die Nacht draußen brauchst du außerdem ein passendes [Zelt](/blog/campingzelte-fuer-einsteiger/). Wer den Schlafsack tragen will, findet im Ratgeber zum [Wanderrucksack](/blog/wanderrucksaecke-fuer-einsteiger/) Tipps zu Volumen und Tragesystem.
 
+## Weiterführende Links
+
+- [Bergzeit: Temperaturangaben beim Schlafsack](https://www.bergzeit.de/magazin/temperatur-schlafsack-temperaturangaben-komforttemperatur/): Komfort-, Limit- und Extremtemperatur nach Norm erklärt.
+- [Rab: Temperaturangaben bei Schlafsäcken](https://rab.equipment/eu-de/rab-lab/sleeping-bag-temperature-ratings-explained): Wie die Werte im Labor mit einer Testpuppe ermittelt werden.
+- [Deuter: Schlafsack-Beratung](https://www.deuter.com/at-de/beratung/alles-ueber-schlafsaecke/): Auswahl nach Material und Temperaturbereich.
+- [Decathlon: Schlafsäcke](https://www.decathlon.de/alle-sportarten-a-z/camping/schlafsacke): Sortiment mit Herstellerangaben, darunter der Quechua Comfort 10 °C.
+
 ## Quellen
 
-Die Erklärung der Temperaturangaben und der Norm DIN EN ISO 23537 stützt sich auf Bergzeit, Rab und Outdoortrends. Hinweise zu Form, Füllung, Isomatte, Mütze und Trinken stammen aus der Schlafsack-Beratung von Deuter.
+Die Erklärung der Temperaturangaben und der Norm DIN EN ISO 23537 stützt sich auf [Bergzeit](https://www.bergzeit.de/magazin/temperatur-schlafsack-temperaturangaben-komforttemperatur/), [Rab](https://rab.equipment/eu-de/rab-lab/sleeping-bag-temperature-ratings-explained) und Outdoortrends. Hinweise zu Form, Füllung, Isomatte, Mütze und Trinken stammen aus der [Schlafsack-Beratung von Deuter](https://www.deuter.com/at-de/beratung/alles-ueber-schlafsaecke/).
 
 ## Hinweis zu Werbelinks
 

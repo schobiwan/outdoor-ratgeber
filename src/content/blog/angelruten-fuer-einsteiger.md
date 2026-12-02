@@ -83,9 +83,16 @@ Wenn du am Wasser übernachten willst, helfen die Ratgeber zu [Zelt](/blog/campi
 
 Am Wasser siehst du mehr als Fische: Wasservögel bestimmst du mit dem [Vogelkompass](https://vogelkompass.de/), Tiere und Funde an der Küste mit dem [Meereskompass](https://meereskompass.de/).
 
+## Weiterführende Links
+
+- [Deutscher Angelfischerverband: Bundesweite Regelungen zum Angeln (PDF)](https://www.dafv.de/images/dafv/Philipp/Bundesweite_Regelungen_Fischereischein_DAFV_19112021.pdf): Fischerprüfung, Fischereischein und Erlaubnisschein im Überblick (Stand 2021).
+- [Decathlon: Die richtige Spinnrute](https://www.decathlon.de/c/htc/die-richtige-wahl-der-spinnrute_dd3f24a9-0ba5-4cf4-b700-beee274b6348): Wurfgewicht, Länge und Material.
+- [Decathlon: Angelausrüstung für Einsteiger](https://www.decathlon.de/c/htc/die-richtige-wahl-der-angelausruestung-fuer-einsteiger_3ca5bc52-26c5-478f-9ddf-4534b05e4cbd): Was du zum Start brauchst, auch zur Schnur.
+- [Shimano: FX XT Spinning (Hersteller)](https://fish.shimano.com/de-DE/product/rods/freshwaterpredator/versatilespinning/p-fx-xt-spinning.html): Alle Modelle der Einsteigerrute mit technischen Daten.
+
 ## Quellen
 
-Rutenlänge, Wurfgewicht, Material und Schnur: Decathlon-Ratgeber zu Spinnrute und Angelausrüstung für Einsteiger. Fischerprüfung, Fischereischein, Erlaubnisschein, Gastkarte und Waidgerechtigkeit: Planet Wissen. Hinweis zum Mitführen der Dokumente: kennstdueinen.de.
+Rutenlänge, Wurfgewicht, Material und Schnur: Decathlon-Ratgeber zu [Spinnrute](https://www.decathlon.de/c/htc/die-richtige-wahl-der-spinnrute_dd3f24a9-0ba5-4cf4-b700-beee274b6348) und [Angelausrüstung für Einsteiger](https://www.decathlon.de/c/htc/die-richtige-wahl-der-angelausruestung-fuer-einsteiger_3ca5bc52-26c5-478f-9ddf-4534b05e4cbd). Fischerprüfung, Fischereischein, Erlaubnisschein, Gastkarte und Waidgerechtigkeit: Planet Wissen. Hinweis zum Mitführen der Dokumente: kennstdueinen.de.
 
 ## Hinweis zu Werbelinks
 

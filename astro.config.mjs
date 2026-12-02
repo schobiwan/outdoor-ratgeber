@@ -44,11 +44,13 @@ function rehypeTabellen() {
 	return (tree) => walk(tree);
 }
 
-// Werbelinks (Amazon, Awin) im Fließtext: rel="sponsored noopener" und neuer Tab.
+// Externe Links im Fließtext: neuer Tab; Werbelinks (Amazon, Awin) zusätzlich rel="sponsored".
 function rehypeWerbelinks() {
 	const walk = (n) => {
 		if (n.type === 'element' && n.tagName === 'a' && /^https:\/\/(www\.)?(amazon\.de|awin1\.com)\//.test(String(n.properties?.href || ''))) {
 			n.properties = { ...n.properties, rel: ['sponsored', 'noopener'], target: '_blank' };
+		} else if (n.type === 'element' && n.tagName === 'a' && /^https?:\/\//.test(String(n.properties?.href || ''))) {
+			n.properties = { ...n.properties, rel: ['noopener'], target: '_blank' };
 		}
 		(n.children || []).forEach(walk);
 	};

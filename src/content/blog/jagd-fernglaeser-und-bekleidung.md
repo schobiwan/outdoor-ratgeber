@@ -75,9 +75,18 @@ Wer lange draußen ist, braucht auch einen guten [Rucksack](/blog/wanderrucksaec
 
 Ein gutes Fernglas lohnt sich auch abseits des Ansitzes: Vögel bestimmst du mit dem [Vogelkompass](https://vogelkompass.de/), Wildtiere und ihre Spuren mit dem [Waldtierkompass](https://waldtierkompass.de/).
 
+## Weiterführende Links
+
+- [Bresser: Die wichtigsten Kennzahlen eines Fernglases](https://www.bresser.de/ratgeber/sport-optik/die-wichtigsten-kennzahlen-eines-fernglases/): Austrittspupille, Dämmerungszahl und Objektiv erklärt.
+- [Bresser: Jagd-Fernglas](https://www.bresser.de/ratgeber/sport-optik/jagd-fernglas/): Anforderungen je nach Jagdart.
+- [Foto Erhardt: Grundsätze für das Dämmerungs- und Nachtsehen](https://www.foto-erhardt.de/blog/grundsaetze-fuer-das-daemmerungs-und-nachtsehen.html): Warum die Austrittspupille mehr zählt als die Dämmerungszahl.
+- [Saarländischer Jagdverband: Unfallverhütungsvorschrift „Jagd“](https://saarjaeger.de/aktuelles-zur-jagd/unfallverhutungsvorschrift-jagd): Neuerungen zur Signalkleidung bei Gesellschaftsjagden.
+- [Deutscher Jagdverband](https://www.jagdverband.de/): Dachverband der Landesjagdverbände mit Informationen zur Jagd.
+- [Vortex: Diamondback HD 8x42 (Hersteller)](https://vortexoptics.com/vortex-diamondback-hd-8x42-binoculars.html): Technische Daten des Fernglases.
+
 ## Quellen
 
-Kennzahlen des Fernglases: Bresser, Decathlon, Coolblue, Foto Erhardt. Bekleidung: Pirschershop-Jagdjacken-Ratgeber und Decathlon. Signalkleidung: Hinweise des Saarländischen Jagdverbands zur Unfallverhütungsvorschrift „Jagd“ (VSG 4.4) und waldwissen.net.
+Kennzahlen des Fernglases: [Bresser](https://www.bresser.de/ratgeber/sport-optik/die-wichtigsten-kennzahlen-eines-fernglases/), Decathlon, Coolblue, [Foto Erhardt](https://www.foto-erhardt.de/blog/grundsaetze-fuer-das-daemmerungs-und-nachtsehen.html). Bekleidung: Pirschershop-Jagdjacken-Ratgeber und Decathlon. Signalkleidung: Hinweise des [Saarländischen Jagdverbands](https://saarjaeger.de/aktuelles-zur-jagd/unfallverhutungsvorschrift-jagd) zur Unfallverhütungsvorschrift „Jagd“ (VSG 4.4) und waldwissen.net.
 
 ## Hinweis zu Werbelinks
 

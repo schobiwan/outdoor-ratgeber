@@ -71,9 +71,17 @@ Welche Ausrüstung in den Rucksack kommt, erklären unsere Ratgeber zu [Zelten](
 
 Unterwegs im Wald hilft der [Waldtierkompass](https://waldtierkompass.de/) beim Erkennen von Tieren und Spuren am Weg.
 
+## Weiterführende Links
+
+- [Deuter: Rückenlänge messen](https://www.deuter.com/at-de/beratung/rueckenlaenge-messen/): Schritt-für-Schritt-Anleitung mit Größentabelle.
+- [Deuter: Trekkingrucksack-Beratung](https://www.deuter.com/ch-de/beratung/alles-ueber-trekkingrucksaecke/): Rückensysteme, Packgewicht und Einsatzbereiche.
+- [Bergzeit: Rucksack-Rückenlänge richtig messen](https://www.bergzeit.de/magazin/rucksack-rueckenlange-richtig-messen-einstellen/): Messen und passende Modelle finden.
+- [Outdoor-Renner: Rucksack-Beratung](https://www.outdoor-renner.de/blog/rucksack-beratung.html): Rucksacktypen, Tragesystem und häufige Kauffehler.
+- [Osprey: Rook 65 (Hersteller)](https://www.osprey.com/eu/osprey-rook-65-s24): Technische Daten, Tragebereich und Ausstattung.
+
 ## Quellen
 
-Rückenlänge, Messmethode und Anprobe stammen aus der Beratung von Deuter. Rucksackklassen, Volumen und Traglast stützen sich auf den Wanderrucksack-Ratgeber von Breuninger. Hinweise zum Hüftgurt und zum häufigsten Kauffehler stammen aus der Rucksack-Beratung von Outdoor-Renner.
+Rückenlänge, Messmethode und Anprobe stammen aus der [Beratung von Deuter](https://www.deuter.com/at-de/beratung/rueckenlaenge-messen/). Rucksackklassen, Volumen und Traglast stützen sich auf den Wanderrucksack-Ratgeber von Breuninger. Hinweise zum Hüftgurt und zum häufigsten Kauffehler stammen aus der [Rucksack-Beratung von Outdoor-Renner](https://www.outdoor-renner.de/blog/rucksack-beratung.html).
 
 ## Hinweis zu Werbelinks
 

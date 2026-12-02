@@ -68,9 +68,18 @@ Zum Zelt gehört ein passender [Schlafsack](/blog/schlafsaecke-fuer-einsteiger/)
 
 Wer draußen übernachtet, erlebt Waldtiere oft aus nächster Nähe. Wie du sie und ihre Spuren erkennst, zeigt der [Waldtierkompass](https://waldtierkompass.de/).
 
+## Weiterführende Links
+
+- [Outdoor-Magazin: Zelte kaufen](https://www.outdoor-magazin.com/zelte.3856.3.htm): Kaufberatung zu Zeltarten, Wassersäule und Zeltboden.
+- [Decathlon: Welches Zelt passt zu mir?](https://www.decathlon.de/c/htc/wie-finde-ich-das-passende-campingzelt_dc41d729-eaef-422e-a669-2d02a5c549f0): Überblick über Zeltarten und ihre Vorteile.
+- [Deutscher Alpenverein: Zelt-Trekking in Deutschland](https://www.alpenverein.de/artikel/zelt-trekking-in-deutschland_f820b191-f519-4021-99d5-699141764d3e): Wo Zelten in der Natur erlaubt ist und welche Stellen zuständig sind.
+- [test.de: Wo Wildzelten in Europa erlaubt ist](https://www.test.de/Camping-Wo-Wildzelten-in-Europa-erlaubt-ist-5644162-0/): Regeln fürs Zelten außerhalb von Campingplätzen, auch in Naturschutzgebieten.
+- [Vaude: Mark UL 3P (Hersteller)](https://www.vaude.com/at/de/11806-mark-ul-3-personen-expeditionszelt.html): Technische Daten des Trekkingzelts.
+- [Coleman: Darwin 3 (Hersteller)](https://www.coleman.de/zelte/zelte-nach-bauart/abenteuerzelte/tent-darwin-3/SP_1823945.html): Technische Daten des Kuppelzelts.
+
 ## Quellen
 
-Zeltarten, Wassersäule, Abspannung und Details stammen aus dem Kaufratgeber des Outdoor-Magazins (outdoor-magazin.com, „Zelte kaufen: Was Sie wissen müssen“). Die Angabe von etwa 60 cm Schlafbreite pro Person stammt aus dem Familienzelt-Vergleich von heimwerker.de.
+Zeltarten, Wassersäule, Abspannung und Details stammen aus dem Kaufratgeber des [Outdoor-Magazins](https://www.outdoor-magazin.com/zelte.3856.3.htm) (outdoor-magazin.com, „Zelte kaufen: Was Sie wissen müssen“). Die Angabe von etwa 60 cm Schlafbreite pro Person stammt aus dem Familienzelt-Vergleich von heimwerker.de.
 
 ## Hinweis zu Werbelinks
 
