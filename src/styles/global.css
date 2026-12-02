@@ -4,10 +4,10 @@
 
 @font-face {
 	font-family: 'Barlow Condensed';
-	font-weight: 700;
+	font-weight: 500;
 	font-style: normal;
 	font-display: swap;
-	src: url('../assets/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2');
+	src: url('../assets/fonts/barlow-condensed-latin-500-normal.woff2') format('woff2');
 }
 @font-face {
 	font-family: 'Barlow Condensed Fallback';
@@ -111,7 +111,7 @@ h5,
 h6 {
 	margin: 1.15em 0 0.4em;
 	font-family: var(--font-head);
-	font-weight: 700;
+	font-weight: 500;
 	line-height: 1.1;
 	text-wrap: balance;
 	color: var(--text);
@@ -327,7 +327,7 @@ td {
 		background: var(--surface-2);
 		font-family: var(--font-head);
 		font-size: var(--fs-h3);
-		font-weight: 700;
+		font-weight: 500;
 		line-height: 1.2;
 	}
 	td:first-child::before {
