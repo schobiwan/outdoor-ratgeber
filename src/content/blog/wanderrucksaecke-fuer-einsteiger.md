@@ -69,6 +69,8 @@ Ja, sobald du mehr als ein paar Kilo trägst. Der Hüftgurt nimmt Last von den S
 
 Welche Ausrüstung in den Rucksack kommt, erklären unsere Ratgeber zu [Zelten](/blog/campingzelte-fuer-einsteiger/) und [Schlafsäcken](/blog/schlafsaecke-fuer-einsteiger/).
 
+Unterwegs im Wald hilft der [Waldtierkompass](https://waldtierkompass.de/) beim Erkennen von Tieren und Spuren am Weg.
+
 ## Quellen
 
 Rückenlänge, Messmethode und Anprobe stammen aus der Beratung von Deuter. Rucksackklassen, Volumen und Traglast stützen sich auf den Wanderrucksack-Ratgeber von Breuninger. Hinweise zum Hüftgurt und zum häufigsten Kauffehler stammen aus der Rucksack-Beratung von Outdoor-Renner.

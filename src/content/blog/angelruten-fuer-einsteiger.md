@@ -81,6 +81,8 @@ Nicht zwingend, aber es verhindert Fehlkäufe, weil die Teile aufeinander abgest
 
 Wenn du am Wasser übernachten willst, helfen die Ratgeber zu [Zelt](/blog/campingzelte-fuer-einsteiger/) und [Schlafsack](/blog/schlafsaecke-fuer-einsteiger/).
 
+Am Wasser siehst du mehr als Fische: Wasservögel bestimmst du mit dem [Vogelkompass](https://vogelkompass.de/), Tiere und Funde an der Küste mit dem [Meereskompass](https://meereskompass.de/).
+
 ## Quellen
 
 Rutenlänge, Wurfgewicht, Material und Schnur: Decathlon-Ratgeber zu Spinnrute und Angelausrüstung für Einsteiger. Fischerprüfung, Fischereischein, Erlaubnisschein, Gastkarte und Waidgerechtigkeit: Planet Wissen. Hinweis zum Mitführen der Dokumente: kennstdueinen.de.

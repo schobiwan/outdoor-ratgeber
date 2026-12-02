@@ -73,6 +73,8 @@ Wähle einen weichen, geräuscharmen Stoff wie gebürstetes Softshell oder Loden
 
 Wer lange draußen ist, braucht auch einen guten [Rucksack](/blog/wanderrucksaecke-fuer-einsteiger/) und für die Nacht einen passenden [Schlafsack](/blog/schlafsaecke-fuer-einsteiger/).
 
+Ein gutes Fernglas lohnt sich auch abseits des Ansitzes: Vögel bestimmst du mit dem [Vogelkompass](https://vogelkompass.de/), Wildtiere und ihre Spuren mit dem [Waldtierkompass](https://waldtierkompass.de/).
+
 ## Quellen
 
 Kennzahlen des Fernglases: Bresser, Decathlon, Coolblue, Foto Erhardt. Bekleidung: Pirschershop-Jagdjacken-Ratgeber und Decathlon. Signalkleidung: Hinweise des Saarländischen Jagdverbands zur Unfallverhütungsvorschrift „Jagd“ (VSG 4.4) und waldwissen.net.

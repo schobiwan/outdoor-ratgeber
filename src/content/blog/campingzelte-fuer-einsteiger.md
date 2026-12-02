@@ -66,6 +66,8 @@ Lüfte das Zelt, sobald es geht: Lüfter oben offen halten und die Tür des Auß
 
 Zum Zelt gehört ein passender [Schlafsack](/blog/schlafsaecke-fuer-einsteiger/) und, wenn du viel läufst, ein guter [Wanderrucksack](/blog/wanderrucksaecke-fuer-einsteiger/).
 
+Wer draußen übernachtet, erlebt Waldtiere oft aus nächster Nähe. Wie du sie und ihre Spuren erkennst, zeigt der [Waldtierkompass](https://waldtierkompass.de/).
+
 ## Quellen
 
 Zeltarten, Wassersäule, Abspannung und Details stammen aus dem Kaufratgeber des Outdoor-Magazins (outdoor-magazin.com, „Zelte kaufen: Was Sie wissen müssen“). Die Angabe von etwa 60 cm Schlafbreite pro Person stammt aus dem Familienzelt-Vergleich von heimwerker.de.
