@@ -46,6 +46,13 @@
 }
 
 :root {
+	/* Schriftgrößen: eine Skala für die ganze Seite */
+	--fs-text: 1.1875rem;
+	--fs-klein: 0.95rem;
+	--fs-lead: 1.3rem;
+	--fs-h1: clamp(1.9rem, 4.5vw, 2.5rem);
+	--fs-h2: clamp(1.45rem, 3vw, 1.75rem);
+	--fs-h3: 1.3rem;
 	color-scheme: light dark;
 	--bg: #eef2ee;
 	--surface: #ffffff;
@@ -93,7 +100,7 @@
 body {
 	margin: 0;
 	font-family: var(--font-text);
-	font-size: 19px;
+	font-size: var(--fs-text);
 	line-height: 1.6;
 	color: var(--text);
 	background: var(--bg);
@@ -120,20 +127,20 @@ h6 {
 }
 h1 {
 	margin-top: 0;
-	font-size: clamp(2.1rem, 5vw, 3rem);
+	font-size: var(--fs-h1);
 	font-weight: 400;
 }
 h2 {
-	font-size: clamp(1.6rem, 3.6vw, 2.15rem);
+	font-size: var(--fs-h2);
 	font-weight: 400;
 }
 h3 {
-	font-size: 1.4rem;
+	font-size: var(--fs-h3);
 }
 h4,
 h5,
 h6 {
-	font-size: 1.1rem;
+	font-size: var(--fs-text);
 }
 p,
 ul,
@@ -237,7 +244,7 @@ hr {
 table {
 	width: 100%;
 	border-collapse: collapse;
-	font-size: 0.95rem;
+	font-size: var(--fs-klein);
 	line-height: 1.45;
 }
 th,
@@ -311,14 +318,14 @@ tbody tr:nth-child(even) {
 	td::before {
 		content: attr(data-label);
 		color: var(--muted);
-		font-size: 0.9rem;
+		font-size: var(--fs-klein);
 	}
 	td:first-child {
 		display: block;
 		padding: 0.75rem 0.9rem;
 		background: var(--surface-2);
 		font-family: var(--font-head);
-		font-size: 1.2rem;
+		font-size: var(--fs-h3);
 		font-weight: 500;
 		line-height: 1.25;
 	}
@@ -331,8 +338,8 @@ tbody tr:nth-child(even) {
 	tbody tr td:last-child {
 		border-bottom: 0;
 	}
-	body {
-		font-size: 17px;
+	:root {
+		--fs-text: 1.0625rem;
 	}
 	main {
 		padding-top: 1.5rem;

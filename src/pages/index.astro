@@ -178,15 +178,14 @@ const jsonLd = [
 		max-width: 16ch;
 		text-wrap: balance;
 		margin-bottom: 0;
-		font-size: clamp(2.2rem, 5vw, 3.6rem);
-		line-height: 1.06;
+		line-height: 1.1;
 	}
 	.lead {
 		max-width: 34rem;
 		margin: 1.25rem 0 2rem;
 		color: var(--muted);
-		font-size: 1.15rem;
-		line-height: 1.55;
+		font-size: var(--fs-lead);
+		line-height: 1.5;
 	}
 	.hoehenlinien {
 		width: 100%;
@@ -201,7 +200,7 @@ const jsonLd = [
 		color: var(--on-highlight);
 		border-radius: 999px;
 		font-family: var(--font-text);
-		font-size: 1.05rem;
+		font-size: var(--fs-klein);
 		letter-spacing: 0.02em;
 		font-weight: 600;
 		text-decoration: none;
@@ -265,11 +264,10 @@ const jsonLd = [
 	.thema-name {
 		margin: 0 0 0.2rem;
 		color: var(--muted);
-		font-size: 0.9rem;
+		font-size: var(--fs-klein);
 	}
 	.produkt h3 {
 		margin: 0 0 1rem;
-		font-size: 1.4rem;
 	}
 	.produkt dl {
 		margin: 0 0 1rem;
@@ -280,7 +278,7 @@ const jsonLd = [
 		gap: 1rem;
 		padding: 0.4rem 0;
 		border-bottom: 1px solid var(--line);
-		font-size: 0.95rem;
+		font-size: var(--fs-klein);
 	}
 	.produkt dt {
 		color: var(--muted);
@@ -320,7 +318,6 @@ const jsonLd = [
 	}
 	.thema h3 {
 		margin: 0 0 0.4rem;
-		font-size: 1.5rem;
 	}
 	.thema p {
 		margin: 0 0 1rem;
@@ -353,7 +350,7 @@ const jsonLd = [
 	.methode dt {
 		margin-bottom: 0.4rem;
 		font-family: var(--font-head);
-		font-size: 1.35rem;
+		font-size: var(--fs-h3);
 		font-weight: 500;
 	}
 	.methode dd {
