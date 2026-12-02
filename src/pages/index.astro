@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import Hoehenlinien from '../components/Hoehenlinien.astro';
 import Piktogramm from '../components/Piktogramm.astro';
 import { SITE_DESCRIPTION, SITE_TITLE, START_TITLE } from '../consts';
 import { produkte } from '../data/produkte';
@@ -10,23 +11,41 @@ import { produkte } from '../data/produkte';
 const posts = await getCollection('blog');
 const nachId = (id: string) => posts.find((p) => p.id === id);
 
+// Vorhaben für die Auswahl „Was hast du vor?“: welche Produktarten und Ratgeber dazugehören
 const themen = [
 	{
+		key: 'camping',
+		label: 'Zelten',
+		titel: 'Für die erste Nacht draußen',
+		arten: ['Zelt', 'Schlafsack', 'Rucksack'],
 		name: 'Camping',
 		text: 'Zelt, Schlafsack und Rucksack: was du für die erste Nacht draußen brauchst.',
 		ids: ['campingzelte-fuer-einsteiger', 'schlafsaecke-fuer-einsteiger', 'wanderrucksaecke-fuer-einsteiger'],
 	},
 	{
+		key: 'angeln',
+		label: 'Angeln',
+		titel: 'Für den ersten Tag am Wasser',
+		arten: ['Angelrute'],
 		name: 'Angeln',
 		text: 'Von der ersten Spinnrute bis zur passenden Ausrüstung am Wasser.',
 		ids: ['angelruten-fuer-einsteiger'],
 	},
 	{
-		name: 'Jagdausrüstung',
+		key: 'jagd',
+		label: 'Ansitz',
+		titel: 'Für den ersten Ansitz',
+		arten: ['Fernglas'],
+		name: 'Jagd',
 		text: 'Ferngläser und Bekleidung für den Ansitz, ohne Waffen und Munition.',
 		ids: ['jagd-fernglaeser-und-bekleidung'],
 	},
-].map((t) => ({ ...t, artikel: t.ids.map(nachId).filter((p) => p !== undefined) }));
+].map((t) => ({
+	...t,
+	artikel: t.ids.map(nachId).filter((p) => p !== undefined),
+	anzahl: produkte.filter((p) => t.arten.includes(p.thema)).length,
+}));
+const vorhabenVon = (thema: string) => themen.find((t) => t.arten.includes(thema))?.key ?? '';
 
 const start = new URL('/', Astro.site).href;
 const jsonLd = [
@@ -55,30 +74,52 @@ const jsonLd = [
 		<Header />
 		<main class="home">
 			<section class="hero">
-				<div class="wrap hero-inhalt">
-					<div class="hero-text">
-						<h1>Outdoor-Ausrüstung vergleichen, bevor du kaufst</h1>
-						<p class="lead">Unabhängige Kaufberatung für Camping, Angeln und Jagd. Vergleichstabellen mit Daten von Hersteller- und Händlerseiten, ohne veraltete Preise.</p>
-						<a class="knopf" href="#empfehlungen">Empfehlungen ansehen</a>
+				<Hoehenlinien />
+				<div class="wrap">
+					<h1>Erst das Vorhaben, dann die Ausrüstung.</h1>
+					<p class="lead">Unabhängige Kaufberatung für Camping, Angeln und Jagd. Vergleiche mit Daten von Hersteller- und Händlerseiten, ohne veraltete Preise.</p>
+					<div class="kompass">
+						<svg class="rose" viewBox="0 0 112 112" aria-hidden="true" focusable="false">
+							<circle cx="56" cy="56" r="52" fill="var(--surface)" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5" />
+							<g stroke="currentColor" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round">
+								<path d="M56 8v8M56 96v8M8 56h8M96 56h8" />
+								<path d="M22 22l4 4M90 22l-4 4M22 90l4-4M90 90l-4-4" stroke-opacity=".3" />
+							</g>
+							<g class="nadel">
+								<path d="M56 14 62 56H50Z" fill="var(--signal)" />
+								<path d="M50 56h12l-6 42Z" fill="currentColor" fill-opacity=".4" />
+								<circle cx="56" cy="56" r="4" fill="var(--surface)" stroke="currentColor" stroke-width="1.5" />
+							</g>
+						</svg>
+						<fieldset>
+							<legend>Was hast du vor?</legend>
+							<div class="segmente">
+								{themen.map((t, i) => (
+									<>
+										<input type="radio" name="vorhaben" id={`v-${t.key}`} value={t.key} checked={i === 0} />
+										<label for={`v-${t.key}`}>{t.label}</label>
+									</>
+								))}
+							</div>
+						</fieldset>
 					</div>
-					<svg class="hoehenlinien" viewBox="0 0 440 360" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3">
-						<path d="M40 190C30 110 110 40 210 36s190 50 190 140-70 150-180 148S50 270 40 190Z" opacity=".35" />
-						<path d="M72 188C66 126 128 72 208 70s152 42 152 112-56 118-142 116S78 250 72 188Z" opacity=".5" />
-						<path d="M108 186c-4-44 42-84 102-84s112 32 112 84-42 86-106 84-104-36-108-84Z" opacity=".65" />
-						<path d="M148 184c-2-30 28-56 66-56s72 22 72 56-28 56-70 54-66-24-68-54Z" opacity=".8" />
-						<path d="M186 182c0-14 12-26 30-26s34 12 34 26-14 28-32 26-32-12-32-26Z" />
-						<circle cx="218" cy="182" r="5" fill="var(--signal)" stroke="none" />
-					</svg>
 				</div>
 			</section>
 
-			<section class="bereich" aria-labelledby="empfehlungen">
+			<section class="ergebnis" aria-labelledby="empfehlungen">
 				<div class="wrap">
-					<h2 id="empfehlungen">Unsere Empfehlungen für den Einstieg</h2>
-					<p class="intro">Sechs Produkte aus unseren Vergleichen, jeweils mit den wichtigsten Daten und der Frage, für wen sie passen.</p>
+					<div class="ergebnis-kopf" aria-live="polite">
+						<h2 id="empfehlungen">
+							{themen.map((t) => <span data-z={t.key}>{t.titel}</span>)}
+							<span class="ohne-auswahl">Unsere Empfehlungen für den Einstieg</span>
+						</h2>
+						<p class="anzahl">
+							{themen.map((t) => <span data-z={t.key}>{t.anzahl === 1 ? '1 Empfehlung' : `${t.anzahl} Empfehlungen`}</span>)}
+						</p>
+					</div>
 					<div class="produkte">
 						{produkte.map((p) => (
-							<article class="produkt">
+							<article class="produkt" data-v={vorhabenVon(p.thema)}>
 								{p.bild ? (
 									<div class="produkt-bild">
 										<img src={p.bild.url} width={p.bild.breite} height={p.bild.hoehe} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
@@ -88,34 +129,46 @@ const jsonLd = [
 										<Piktogramm art={p.thema} />
 									</div>
 								)}
-								<p class="thema-name">{p.thema}</p>
+								<p class="art">{p.thema}</p>
+								<p class="passt">Passt, wenn {p.passtWenn}</p>
 								<h3>{p.name}</h3>
 								<dl>
 									{p.fakten.map(([k, v]) => (
 										<div><dt>{k}</dt><dd>{v}</dd></div>
 									))}
 								</dl>
-								<p class="passt"><strong>Passt, wenn</strong> {p.passtWenn}</p>
-								{p.affiliateUrl ? (
-									<a class="knopf klein" href={p.affiliateUrl} rel="sponsored noopener" target="_blank">Zum Angebot*<span class="sr-only"> für {p.name}</span></a>
-								) : (
-									<a class="knopf klein" href={`/blog/${p.ratgeber}/`}>Im Vergleich ansehen<span class="sr-only">: {p.name}</span></a>
-								)}
+								<div class="aktionen">
+									{p.affiliateUrl ? (
+										<>
+											<a class="knopf" href={p.affiliateUrl} rel="sponsored noopener" target="_blank">Zum Angebot*<span class="sr-only"> für {p.name}</span></a>
+											<a class="textlink" href={`/blog/${p.ratgeber}/`}>Im Vergleich<span class="sr-only">: {p.name}</span></a>
+										</>
+									) : (
+										<a class="knopf leise" href={`/blog/${p.ratgeber}/`}>Im Vergleich ansehen<span class="sr-only">: {p.name}</span></a>
+									)}
+								</div>
 							</article>
+						))}
+						{themen.filter((t) => t.anzahl % 2 === 1).map((t) => (
+							<div class="hinweis" data-v={t.key}>
+								<p class="hinweis-titel">Mehr zum Thema {t.name}</p>
+								<p>{t.text}</p>
+								{t.artikel.map((a) => <a class="textlink" href={`/blog/${a.id}/`}>{a.data.title}</a>)}
+							</div>
 						))}
 					</div>
 				</div>
 			</section>
 
-			<section class="bereich" aria-labelledby="themen-titel">
+			<section class="bereich weg" aria-labelledby="themen-titel">
 				<div class="wrap">
-					<h2 id="themen-titel">Such dir dein Thema aus</h2>
-					<div class="themen">
+					<h2 id="themen-titel">Ratgeber</h2>
+					<p class="intro">Jeder Ratgeber erklärt die Werte, auf die es ankommt, und vergleicht passende Modelle in einer Tabelle.</p>
+					<div class="gruppen">
 						{themen.map((t) => (
-							<div class="thema">
+							<div class="gruppe">
 								<h3>{t.name}</h3>
-								<p>{t.text}</p>
-								<ul>
+								<ul class="liste">
 									{t.artikel.map((p) => (
 										<li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>
 									))}
@@ -126,24 +179,24 @@ const jsonLd = [
 				</div>
 			</section>
 
-			<section class="bereich methode" aria-labelledby="methode-titel">
+			<section class="bereich weg" aria-labelledby="methode-titel">
 				<div class="wrap">
 					<h2 id="methode-titel">So entstehen die Vergleiche</h2>
-					<dl>
+					<dl class="methode">
 						<div>
-							<dt>Daten aus Herstellerquellen</dt>
+							<dt><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l5 5v17H7Z" /><path d="M17 3v5h5M11 14h7M11 18h7" /></svg>Daten aus Herstellerquellen</dt>
 							<dd>Gewicht, Maße und Temperaturangaben stammen von Hersteller- und Händlerseiten. Wir testen die Produkte nicht selbst. Fehlt eine Angabe, steht „nicht angegeben“ in der Tabelle.</dd>
 						</div>
 						<div>
-							<dt>Keine Preise in Tabellen</dt>
+							<dt><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="14" cy="14" r="10" /><path d="M14 8v6l4 3" /></svg>Keine Preise in Tabellen</dt>
 							<dd>Preise ändern sich täglich. Deshalb vergleichen wir Eigenschaften und überlassen dir den Blick auf den aktuellen Preis.</dd>
 						</div>
 						<div>
-							<dt>Werbelinks sind markiert</dt>
+							<dt><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-1.5 1.5" /><path d="M16 12a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l1.5-1.5" /></svg>Werbelinks sind markiert</dt>
 							<dd>Links mit * sind Werbelinks. Kaufst du darüber, erhalten wir eine Provision. Für dich ändert sich der Preis nicht.</dd>
 						</div>
 					</dl>
-					<p><a href="/about/">Mehr über den Outdoorkompass</a></p>
+					<p><a class="textlink" href="/about/">Mehr über den Outdoorkompass</a></p>
 				</div>
 			</section>
 		</main>
@@ -164,84 +217,178 @@ const jsonLd = [
 		padding: 0 var(--rand);
 	}
 
-	/* Hero: Text links, Höhenlinien rechts */
+	/* Einstieg: Höhenlinien, Überschrift, Kompass mit Auswahl */
 	.hero {
-		padding: 2.5rem 0 2rem;
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		padding: clamp(1.75rem, 4.5vw, 3rem) 0 1.25rem;
+		text-align: center;
 	}
-	.hero-inhalt {
-		display: grid;
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-		align-items: center;
-		gap: 2rem 3rem;
+	.hero::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: radial-gradient(ellipse 34rem 15rem at 50% 45%, var(--bg) 35%, transparent 100%);
 	}
 	.hero h1 {
-		max-width: 16ch;
-		text-wrap: balance;
-		margin-bottom: 0;
-		line-height: 1.1;
+		max-width: 22ch;
+		margin: 0 auto;
+		font-size: clamp(2.125rem, 5vw, 3.25rem);
 	}
 	.lead {
 		max-width: 34rem;
-		margin: 1.25rem 0 2rem;
+		margin: 0.75rem auto 0;
 		color: var(--muted);
 		font-size: var(--fs-lead);
-		line-height: 1.5;
+		line-height: 1.45;
+		text-wrap: pretty;
 	}
-	.hoehenlinien {
-		width: 100%;
-		height: auto;
-		color: var(--accent);
+	.kompass {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+		margin: 1.5rem auto 0;
 	}
-	.knopf {
+	.rose {
 		flex: none;
-		display: inline-block;
-		padding: 0.8rem 1.6rem;
-		background: var(--highlight);
-		color: var(--on-highlight);
-		border-radius: 999px;
-		font-family: var(--font-text);
-		font-size: var(--fs-klein);
-		letter-spacing: 0.02em;
+		width: 4rem;
+		height: 4rem;
+		color: var(--muted);
+	}
+	/* Drehpunkt in SVG-Einheiten (Mitte der viewBox) */
+	.rose .nadel {
+		transform-origin: 56px 56px;
+		transform: rotate(-52deg);
+		transition: transform 0.7s cubic-bezier(0.2, 1.4, 0.4, 1);
+	}
+	main:has(#v-angeln:checked) .rose .nadel {
+		transform: rotate(0deg);
+	}
+	main:has(#v-jagd:checked) .rose .nadel {
+		transform: rotate(52deg);
+	}
+	fieldset {
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	legend {
+		margin: 0 0 0.4rem 0.9rem;
+		padding: 0;
+		color: var(--muted);
+		font-size: 0.8125rem;
 		font-weight: 600;
-		text-decoration: none;
+		text-align: left;
 	}
-	.knopf:hover {
-		color: var(--on-highlight);
-		background: var(--highlight-hover);
+	.segmente {
+		display: inline-grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		width: min(100%, 24rem);
+		padding: 0.25rem;
+		background: var(--fill);
+		border-radius: 999rem;
 	}
-	.knopf:focus-visible {
-		outline-color: var(--focus);
+	.segmente input {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+	.segmente label {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 2.75rem;
+		padding: 0 1rem;
+		color: var(--muted);
+		font-size: var(--fs-klein);
+		font-weight: 600;
+		border-radius: 999rem;
+		cursor: pointer;
+		transition: background-color 0.2s, color 0.2s;
+	}
+	.segmente label:hover {
+		color: var(--text);
+	}
+	.segmente input:checked + label {
+		background: var(--surface);
+		color: var(--text);
+		box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.12), 0 0.0625rem 0.0625rem rgba(0, 0, 0, 0.04);
+	}
+	.segmente input:focus-visible + label {
+		outline: 0.1875rem solid var(--focus);
+		outline-offset: 0.125rem;
 	}
 
-	/* Produktempfehlungen */
-	.intro {
-		max-width: 60ch;
-		margin: -1rem 0 2rem;
+	/* Empfehlungen, gefiltert nach Vorhaben. Ohne :has-Unterstützung bleiben alle sichtbar. */
+	.ergebnis {
+		padding: 1.25rem 0 2.5rem;
+	}
+	.ergebnis-kopf {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 1rem;
+		margin-bottom: 1rem;
+	}
+	.ergebnis-kopf h2 {
+		margin: 0;
+	}
+	.anzahl {
+		margin: 0;
 		color: var(--muted);
+		font-size: var(--fs-klein);
+	}
+	[data-z] {
+		display: none;
+	}
+	main:has(#v-camping:checked) [data-z='camping'],
+	main:has(#v-angeln:checked) [data-z='angeln'],
+	main:has(#v-jagd:checked) [data-z='jagd'] {
+		display: inline;
+	}
+	main:has(.segmente input:checked) .ohne-auswahl {
+		display: none;
+	}
+	main:has(#v-camping:checked) :is(.produkt, .hinweis):not([data-v='camping']),
+	main:has(#v-angeln:checked) :is(.produkt, .hinweis):not([data-v='angeln']),
+	main:has(#v-jagd:checked) :is(.produkt, .hinweis):not([data-v='jagd']) {
+		display: none;
 	}
 	.produkte {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-		gap: 1.5rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr));
+		gap: 1.25rem;
 	}
 	.produkt {
 		display: flex;
 		flex-direction: column;
-		padding: 1.5rem;
+		padding: 1rem;
 		background: var(--surface);
-		border: 1px solid var(--line);
-		border-radius: 6px;
+		border: 0.0625rem solid var(--line);
+		border-radius: var(--r-karte);
+		animation: auf 0.45s ease both;
+	}
+	@keyframes auf {
+		from {
+			opacity: 0;
+			transform: translateY(0.5rem);
+		}
 	}
 	.produkt-bild {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		aspect-ratio: 4 / 3;
-		margin: -0.5rem -0.5rem 1.25rem;
-		padding: 0.75rem;
+		height: 6rem;
+		margin-bottom: 1rem;
+		padding: 0.5rem;
 		background: #ffffff;
-		border: 1px solid var(--line);
-		border-radius: 4px;
+		border-radius: var(--r-klein);
 	}
 	.produkt-bild img {
 		width: auto;
@@ -251,107 +398,240 @@ const jsonLd = [
 		object-fit: contain;
 	}
 	.produkt-bild.piktogramm {
-		aspect-ratio: auto;
-		height: 9rem;
-		background: var(--surface-2);
-		border-color: transparent;
-		color: var(--accent);
+		background: var(--fill);
+		color: var(--forst);
 	}
 	.produkt-bild.piktogramm :global(svg) {
 		width: auto;
 		height: 100%;
 	}
-	.thema-name {
-		margin: 0 0 0.2rem;
+	.art {
+		margin: 0 0 0.35rem;
 		color: var(--muted);
-		font-size: var(--fs-klein);
+		font-size: 0.8125rem;
+		font-weight: 600;
+	}
+	/* Wegpunkt vor der Produktart */
+	.art::before {
+		content: '';
+		display: inline-block;
+		width: 0.5rem;
+		height: 0.5rem;
+		margin-right: 0.4rem;
+		border: 0.125rem solid var(--signal);
+		border-radius: 50%;
+		vertical-align: 0.05em;
+	}
+	.passt {
+		margin: 0 0 0.5rem;
+		font-size: 1.125rem;
+		font-weight: 600;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
 	}
 	.produkt h3 {
-		margin: 0 0 1rem;
+		margin: 0 0 0.75rem;
+		color: var(--muted);
+		font-family: var(--font-text);
+		font-size: var(--fs-klein);
+		font-weight: 400;
+		line-height: 1.4;
 	}
+	/* Daten wie eine Kartenlegende */
 	.produkt dl {
 		margin: 0 0 1rem;
+		padding: 0 0.9rem;
+		background: var(--surface-2);
+		border-radius: var(--r-klein);
 	}
 	.produkt dl div {
 		display: flex;
 		justify-content: space-between;
 		gap: 1rem;
-		padding: 0.4rem 0;
-		border-bottom: 1px solid var(--line);
+		padding: 0.5rem 0;
 		font-size: var(--fs-klein);
+	}
+	.produkt dl div + div {
+		border-top: 0.0625rem dashed var(--weg);
 	}
 	.produkt dt {
 		color: var(--muted);
 	}
 	.produkt dd {
+		min-width: 0;
 		margin: 0;
 		text-align: right;
 		font-weight: 600;
+		font-variant-numeric: tabular-nums;
 	}
-	.passt {
-		flex: 1;
-		margin-bottom: 1.25rem;
+	.aktionen {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 1rem;
+		margin-top: auto;
 	}
-	.knopf.klein {
-		align-self: flex-start;
-		padding: 0.65rem 1.2rem;
+	.knopf {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 2.75rem;
+		padding: 0 1.25rem;
+		background: var(--highlight);
+		color: var(--on-highlight);
+		font-size: var(--fs-klein);
+		font-weight: 600;
+		text-decoration: none;
+		border-radius: var(--r-klein);
 	}
-
-	/* Bereiche */
-	.bereich {
-		padding: 1.25rem 0;
+	.knopf:hover {
+		background: var(--highlight-hover);
+		color: var(--on-highlight);
 	}
-	.bereich.methode {
-		padding: 2rem 0;
+	.knopf.leise {
+		background: transparent;
+		color: var(--accent);
+		box-shadow: inset 0 0 0 0.09375rem var(--accent);
 	}
-	.bereich h2 {
-		margin: 0 0 2rem;
+	.knopf.leise:hover {
+		background: var(--surface-2);
+		color: var(--accent);
 	}
-	.themen {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-		gap: 1.5rem;
+	.textlink {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-size: var(--fs-klein);
+		font-weight: 600;
+		text-decoration: none;
 	}
-	.thema {
-		padding-top: 1rem;
-		border-top: 2px solid var(--accent);
+	.textlink:hover {
+		text-decoration: underline;
 	}
-	.thema h3 {
-		margin: 0 0 0.4rem;
+	.hinweis {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.25rem;
+		padding: 1.25rem;
+		border: 0.09375rem dashed var(--weg);
+		border-radius: var(--r-karte);
 	}
-	.thema p {
-		margin: 0 0 1rem;
+	.hinweis p {
+		margin: 0;
 		color: var(--muted);
 	}
-	.thema ul {
-		margin: 0;
-		padding: 0;
-		list-style: none;
+	.hinweis .hinweis-titel {
+		color: var(--text);
+		font: 700 var(--fs-h3) / 1.15 var(--font-head);
 	}
-	.thema li {
-		margin: 0;
-		padding: 0.7rem 0;
-		border-top: 1px solid var(--line);
-		line-height: 1.4;
-	}
-	.thema li a {
-		text-decoration-thickness: 1px;
+	@media (prefers-reduced-motion: reduce) {
+		.produkt {
+			animation: none;
+		}
+		.rose .nadel {
+			transition: none;
+		}
 	}
 
-	.methode {
+	/* Ratgeber als gruppierte Liste */
+	.bereich {
+		padding: 2.5rem 0;
+	}
+	.bereich h2 {
+		margin: 0;
+	}
+	.intro {
+		max-width: 40rem;
+		margin: 0.4rem 0 1.5rem;
+		color: var(--muted);
+	}
+	.gruppen {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
+		gap: 1.5rem 1.25rem;
+	}
+	.gruppe h3 {
+		margin: 0 0 0.5rem 0.9rem;
+		color: var(--muted);
+		font-family: var(--font-text);
+		font-size: 0.8125rem;
+		font-weight: 600;
+	}
+	.liste {
+		margin: 0;
+		padding: 0;
+		overflow: hidden;
+		list-style: none;
+		background: var(--surface);
+		border: 0.0625rem solid var(--line);
+		border-radius: var(--r-klein);
+	}
+	.liste li {
+		position: relative;
+		margin: 0;
+	}
+	.liste li + li::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		right: 0;
+		left: 0.9rem;
+		border-top: 0.0625rem dashed var(--weg);
+		pointer-events: none;
+	}
+	.liste a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 3rem;
+		padding: 0.6rem 0.9rem;
+		color: var(--text);
+		line-height: 1.35;
+		text-decoration: none;
+		transition: background-color 0.15s;
+	}
+	.liste a::after {
+		content: '';
+		flex: none;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-top: 0.125rem solid var(--muted);
+		border-right: 0.125rem solid var(--muted);
+		opacity: 0.6;
+		transform: rotate(45deg);
+	}
+	.liste a:hover,
+	.liste a:focus-visible {
 		background: var(--surface-2);
 	}
-	.methode dl {
+	.liste li:has(a:hover)::before,
+	.liste li:has(a:hover) + li::before {
+		opacity: 0;
+	}
+	.liste a:focus-visible {
+		outline-offset: -0.1875rem;
+	}
+
+	/* Methode */
+	.methode {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-		gap: 2rem;
-		margin: 0 0 2rem;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.25rem), 1fr));
+		gap: 1.5rem;
+		margin: 1.5rem 0 1rem;
 	}
 	.methode dt {
-		margin-bottom: 0.4rem;
-		font-family: var(--font-head);
-		font-size: var(--fs-h3);
-		font-weight: 500;
+		margin-bottom: 0.35rem;
+		font: 700 1.25rem/1.2 var(--font-head);
+	}
+	.methode dt svg {
+		display: block;
+		width: 1.75rem;
+		height: 1.75rem;
+		margin-bottom: 0.75rem;
+		color: var(--accent);
 	}
 	.methode dd {
 		margin: 0;
@@ -361,21 +641,9 @@ const jsonLd = [
 	main.home + :global(footer) {
 		margin-top: 0;
 	}
-	@media (max-width: 720px) {
-		.hero {
-			padding: 1.25rem 0 1rem;
-		}
-		.hero-inhalt {
-			grid-template-columns: minmax(0, 1fr);
-		}
-		.hoehenlinien {
-			display: none;
-		}
-		.bereich {
-			padding: 1rem 0;
-		}
-		.bereich.methode {
-			padding: 1.5rem 0;
+	@media (max-width: 35rem) {
+		.segmente label {
+			padding: 0 0.5rem;
 		}
 	}
 </style>

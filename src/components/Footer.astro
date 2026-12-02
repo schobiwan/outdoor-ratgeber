@@ -2,7 +2,7 @@
 const today = new Date();
 ---
 
-<footer>
+<footer class="weg">
 	<p>&copy; {today.getFullYear()} Nico Schober · Unabhängige Kaufberatung für Outdoor-Ausrüstung</p>
 	<p>Links mit * sind Werbelinks. Für dich ändert sich der Preis nicht.</p>
 	<p class="schwesterseiten">Weitere Kompassseiten: <a href="https://vogelkompass.de/">Vogelkompass</a> · <a href="https://waldtierkompass.de/">Waldtierkompass</a> · <a href="https://meereskompass.de/">Meereskompass</a> · <a href="https://gartentierkompass.de/">Gartentierkompass</a></p>
@@ -11,11 +11,9 @@ const today = new Date();
 <style>
 	footer {
 		margin-top: 2rem;
-		padding: 2rem 0 3rem;
-		border-top: 1px solid var(--line);
-		background: var(--surface-2);
+		padding: 2rem 0 2.5rem;
 		color: var(--muted);
-		font-size: var(--fs-klein);
+		font-size: 0.875rem;
 	}
 	footer a {
 		color: var(--text);
@@ -23,7 +21,10 @@ const today = new Date();
 	footer p {
 		width: var(--breite);
 		max-width: 100%;
-		margin: 0 auto 0.3em;
+		margin: 0 auto 0.4em;
 		padding: 0 var(--rand);
+	}
+	.rechtliches {
+		margin-top: 0.75rem;
 	}
 </style>

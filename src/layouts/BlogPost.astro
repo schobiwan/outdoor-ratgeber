@@ -52,7 +52,7 @@ const jsonLd = [
 				display: block;
 				width: 100%;
 				height: auto;
-				border-radius: 0 0 3px 3px;
+				border-radius: 0 0 var(--r-karte) var(--r-karte);
 				box-shadow: var(--shadow);
 			}
 			.prose {
@@ -73,6 +73,10 @@ const jsonLd = [
 			}
 			.title hr {
 				margin-bottom: 0;
+			}
+			/* Fließtext-Überschriften: Barlow Condensed, mit Luft nach oben */
+			.prose :global(h2) {
+				margin-top: 1.6em;
 			}
 		</style>
 	</head>
