@@ -1,0 +1,60 @@
+---
+// Eigene Linien-Piktogramme je Produktart (Platzhalter, bis es Produktbilder gibt). Dekorativ, daher ohne Textalternative.
+interface Props {
+	art: string;
+}
+const { art } = Astro.props;
+---
+
+<svg viewBox="0 0 160 120" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+	{art === 'Zelt' && (
+		<>
+			<path d="M14 98h132" opacity="0.5" />
+			<path d="M24 98 80 28l56 70Z" />
+			<path d="M66 98l14-34 14 34" />
+			<path d="M80 28v36" opacity="0.6" />
+			<path d="M24 98l-8 6M136 98l8 6" opacity="0.6" />
+			<circle cx="80" cy="24" r="3" fill="var(--signal)" stroke="none" />
+		</>
+	)}
+	{art === 'Schlafsack' && (
+		<>
+			<path d="M24 62c0-18 14-24 28-20l76 12c14 2 14 24 0 26L52 86C38 88 24 80 24 62Z" />
+			<path d="M40 65l92 4" opacity="0.6" />
+			<path d="M72 50v32M96 54v30M118 58v24" stroke-dasharray="3 5" opacity="0.5" />
+			<circle cx="38" cy="65" r="3" fill="var(--signal)" stroke="none" />
+		</>
+	)}
+	{art === 'Rucksack' && (
+		<>
+			<path d="M54 38h52a14 14 0 0 1 14 14v50a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8V52a14 14 0 0 1 14-14Z" />
+			<path d="M68 38v-8a12 12 0 0 1 24 0v8" />
+			<path d="M52 76h56v30H52ZM52 84h56" />
+			<path d="M40 60h-8v26h8M120 60h8v26h-8" opacity="0.6" />
+			<circle cx="80" cy="80" r="3" fill="var(--signal)" stroke="none" />
+		</>
+	)}
+	{art === 'Angelrute' && (
+		<>
+			<path d="M22 106 126 24" />
+			<circle cx="54" cy="83" r="9" />
+			<circle cx="54" cy="83" r="3" opacity="0.6" />
+			<path d="M92 50l3-3M108 38l3-3" opacity="0.6" />
+			<path d="M126 24c-8 26-4 40-4 50" opacity="0.6" />
+			<circle cx="122" cy="82" r="5" fill="var(--signal)" stroke="none" />
+			<path d="M122 87c0 8-6 10-9 6" />
+			<path d="M14 106h132" opacity="0.4" />
+		</>
+	)}
+	{art === 'Fernglas' && (
+		<>
+			<circle cx="50" cy="72" r="26" />
+			<circle cx="110" cy="72" r="26" />
+			<circle cx="50" cy="72" r="15" opacity="0.6" />
+			<circle cx="110" cy="72" r="15" opacity="0.6" />
+			<path d="M38 48V30h24v18M98 48V30h24v18" />
+			<path d="M76 64h8v16h-8Z" />
+			<circle cx="44" cy="66" r="3" fill="var(--signal)" stroke="none" />
+		</>
+	)}
+</svg>
