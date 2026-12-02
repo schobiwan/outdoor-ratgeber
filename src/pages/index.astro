@@ -108,13 +108,13 @@ const jsonLd = [
 
 			<section class="ergebnis" aria-labelledby="empfehlungen">
 				<div class="wrap">
-					<div class="ergebnis-kopf" aria-live="polite">
+					<div class="ergebnis-kopf">
 						<h2 id="empfehlungen">
 							{themen.map((t) => <span data-z={t.key}>{t.titel}</span>)}
 							<span class="ohne-auswahl">Unsere Empfehlungen für den Einstieg</span>
 						</h2>
-						<p class="anzahl">
-							{themen.map((t) => <span data-z={t.key}>{t.anzahl === 1 ? '1 Empfehlung' : `${t.anzahl} Empfehlungen`}</span>)}
+						<p class="anzahl" role="status" aria-atomic="true">
+							{themen.map((t) => <span data-z={t.key}>{t.anzahl === 1 ? '1 Empfehlung' : `${t.anzahl} Empfehlungen`}<span class="sr-only"> für {t.label}</span></span>)}
 						</p>
 					</div>
 					<div class="produkte">
@@ -286,6 +286,7 @@ const jsonLd = [
 		text-align: left;
 	}
 	.segmente {
+		position: relative;
 		display: inline-grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		width: min(100%, 24rem);

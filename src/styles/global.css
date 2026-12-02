@@ -87,6 +87,10 @@
 *::after {
 	box-sizing: border-box;
 }
+/* Sprungziele und Tastaturfokus nicht unter der klebenden Kopfzeile verstecken (WCAG 2.4.11) */
+html {
+	scroll-padding-top: 4rem;
+}
 body {
 	margin: 0;
 	font-family: var(--font-text);
